@@ -1,0 +1,6 @@
+ID,Vehicle,Passenger Capacity,Air Conditioned,Wheelchair Accessible,Luggage Space,Hourly Rate($)
+D01,Creek Compact,4,true,false,true,45.00
+D02,Marina Sedan,5,true,true,true,70.00
+D03,Desert SUV,7,true,false,true,85.00
+D04,Palm People Mover,8,true,true,true,95.00
+D05,Community Shuttle,12,false,true,false,110.00
