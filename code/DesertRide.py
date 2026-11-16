@@ -1,9 +1,10 @@
 #
-# DesertRide.py 
+# DesertRide.py
 #
 
 import csv
 import os
+
 
 def load_vehicles(filename):
     vehicles = []
@@ -26,15 +27,54 @@ def load_vehicles(filename):
     return vehicles
 
 
-def
+def get_journey_type():
+    print('''Available Journey Types -
+              1. Airport Transfer
+              2. City Tour
+              3. Business Travel
+              4. Community Transport''')
+    print()
+    while True:
+        choice = input('Choose a journey type (1, 2, 3, 4): ')
+        if choice in ['1', '2', '3', '4']:
+            return choice
+        print('Enter a valid journey type.')
+
+
+def get_passenger_count():
+    print()
+    while True:
+        count = input('Enter passenger count (1-12): ')
+        if count.isdigit() and 1 <= int(count) <= 12:
+            return int(count)
+        print('Enter a valid passenger count')
+
+
+def ask_yes_no(question):
+    print()
+    while True:
+        answer = input(question).strip().lower()
+        if answer == 'yes':
+            return True
+        elif answer == 'no':
+            return False
+        else:
+            print('Please enter yes or no.')
+
+
+def get_user_requirements():
+    journey = get_journey_type()
+    pr_count = get_passenger_count()
+    air_conditioning = ask_yes_no('Do you need Air Conditioning (Yes/No): ')
+    wheelchair_access = ask_yes_no('Do you need Wheelchair Access (Yes/No): ')
+    luggage_space = ask_yes_no('Do you need Luggage Space (Yes/No): ')
+
+    return [journey, pr_count, air_conditioning, wheelchair_access, luggage_space]
 
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
-    print(f"Loaded {len(vehicles)} vehicles")
-    for i in vehicles:
-        print(i)
 
 
 if __name__ == "__main__":
