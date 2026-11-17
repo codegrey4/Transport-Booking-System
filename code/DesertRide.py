@@ -115,7 +115,90 @@ def get_vehicle_choice(suitable_vehicles):
                 return suitable_vehicles[int(choice) - 1]
             print('Enter a valid number')
     return None
-  
+
+
+def get_duration():
+    print()
+    while True:
+        try:
+            duration = int(input('Enter hire duration (1-8 hours): '))
+            if 1 <= duration <= 8:
+                return duration
+            print('Enter a valid duration.')
+        except ValueError:
+            print('Enter a valid duration.')
+
+
+def get_customer_category():
+    categories = ['Student', 'Community Organisation', 'Curtin Staff', 'Visitor or Commercial']
+    print()
+    print('Customer categories:')
+    for number, category in enumerate(categories, start=1):
+        print(f"{number}. {category}")
+    while True:
+        choice = input('Choose a category (1, 2, 3, 4): ')
+        if choice in ['1', '2', '3', '4']:
+            return categories[int(choice) - 1]
+        print('Enter a valid category.')
+
+
+def get_service_fee(journey_type):
+    fees = {'Airport Transfer': 25.00, 'City Tour': 40.00,
+            'Business Travel': 15.00, 'Community Transport': 30.00}
+    return fees.get(journey_type)
+
+
+def get_discount(customer_category):
+    discounts = {'Student': 20.5, 'Community Organisation': 10.5,
+                 'Curtin Staff': 5.0, 'Visitor or Commercial': 0.0}
+    return discounts.get(customer_category)
+
+
+def get_booking_details():
+    duration = get_duration()
+    category = get_customer_category()
+    is_weekend = ask_yes_no('Is the booking for a weekend? (Yes/No): ')
+    return duration, category, is_weekend
+
+
+def calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_weekend):
+    base = hourly_rate * duration
+    subtotal = base + service_fee
+    discount = subtotal * (discount_percent / 100)
+    subtotal -= discount
+    if is_weekend:
+        subtotal *= 1.10
+    total = round(subtotal, 2)
+    return total
+
+
+def booking_summary(vehicle_name, journey_type, duration, customer_category, is_weekend, total):
+    if is_weekend:
+        weekend = 'Yes'
+    else:
+        weekend = 'No'
+
+    summary = (
+        f'Booking summary\n'
+        f'----------------------------\n'
+        f'Vehicle: {vehicle_name}\n'
+        f'Journey Type: {journey_type}\n'
+        f'Duration: {duration} hours\n'
+        f'Customer Category: {customer_category}\n'
+        f'Weekend Booking: {weekend}\n'
+        f'Total fare: ${total:.2f}\n'
+    )
+    return summary
+
+
+def save_summary(summary, filename):
+    try:
+        with open(filename, 'w') as file:
+            file.write(summary)
+        return True
+    except OSError:
+        return False
+
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
@@ -125,6 +208,8 @@ def main():
     suitable = find_suitable_vehicles(vehicles, count, ac, wc, luggage)
     display_vehicles(suitable)
     get_vehicle_choice(suitable)
+
+    duration, category, is_weekend = get_booking_details()
 
 
 if __name__ == "__main__":
