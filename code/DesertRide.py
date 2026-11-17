@@ -62,7 +62,7 @@ def ask_yes_no(question):
             print('Please enter yes or no.')
 
 
-def get_user_requirements():
+def get_requirements():
     journey = get_journey_type()
     passenger_count = get_passenger_count()
     air_conditioning = ask_yes_no('Do you need Air Conditioning (Yes/No): ')
@@ -90,19 +90,30 @@ def find_suitable_vehicles(vehicles, passenger_count, air_conditioning_required,
     return suitable_vehicles
 
 
+def display_vehicles(suitable_vehicles):
+    if suitable_vehicles:
+        print('\nSuitable vehicles:')
+        print(f"{'No.':<4}{'Vehicle':<22}{'Capacity':<10}{'Rate/hr':>8}")
+        print('-' * 45)
+
+        for number, vehicle in enumerate(suitable_vehicles, start=1):
+            name = vehicle['name']
+            capacity = vehicle['passenger_capacity']
+            rate = vehicle['hourly_rate']
+
+            print(f"{number:<4}{name:<22}{capacity:<10}{rate:>8.2f}")
+
+    else:
+        print('No vehicle meets your requirements.')
+
+
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
 
-    requirements = get_user_requirements()
-    suitable = find_suitable_vehicles(vehicles, requirements[1], requirements[2],
-                                      requirements[3], requirements[4])
-    print('\nSuitable vehicles:')
-    if suitable:
-        for i in suitable:
-            print(i)
-    else:
-        print('No suitable vehicles available.')
+    journey, count, ac, wc, luggage = get_requirements()
+    suitable = find_suitable_vehicles(vehicles, count, ac, wc, luggage)
+    display_vehicles(suitable)
 
 
 if __name__ == "__main__":
