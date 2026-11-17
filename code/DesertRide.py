@@ -129,6 +129,17 @@ def get_discount(customer_category):
     return discounts.get(customer_category)
 
 
+def calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_weekend):
+    base = hourly_rate * duration
+    subtotal = base + service_fee
+    discount = subtotal * (discount_percent / 100)
+    subtotal -= discount
+    if is_weekend:
+        subtotal *= 1.10
+    total = round(subtotal, 2)
+    return total
+
+
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
