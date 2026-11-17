@@ -203,13 +203,39 @@ def save_summary(summary, filename):
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
+    if not vehicles:
+        print('Vehicle data could not be loaded.')
+        return
 
-    journey, count, ac, wc, luggage = get_requirements()
-    suitable = find_suitable_vehicles(vehicles, count, ac, wc, luggage)
-    display_vehicles(suitable)
-    get_vehicle_choice(suitable)
+    (journey_type, passenger_count, air_conditioning,
+     wheelchair_access, luggage_space) = get_requirements()
+
+    suitable_vehicles = find_suitable_vehicles(
+        vehicles, passenger_count, air_conditioning,
+        wheelchair_access, luggage_space)
+
+    display_vehicles(suitable_vehicles)
+    if not suitable_vehicles:
+        return
+
+    vehicle = get_vehicle_choice(suitable_vehicles)
 
     duration, category, is_weekend = get_booking_details()
+    service_fee = get_service_fee(journey_type)
+    discount_percent = get_discount(category)
+    total = calculate_estimate(vehicle['hourly_rate'], duration,
+                               service_fee, discount_percent, is_weekend)
+
+    summary = booking_summary(vehicle['name'], journey_type, duration,
+                              category, is_weekend, total)
+    print()
+    print(summary)
+
+    summary_path = os.path.join(base_dir, 'booking_summary.txt')
+    if save_summary(summary, summary_path):
+        print('Booking summary saved to booking_summary.txt.')
+    else:
+        print('Could not save the booking summary.')
 
 
 if __name__ == "__main__":
