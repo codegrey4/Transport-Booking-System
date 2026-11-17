@@ -165,6 +165,13 @@ def calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_
     return total
 
 
+def get_booking_details():
+    duration = get_duration()
+    category = get_customer_category()
+    is_weekend = ask_yes_no('Is the booking for a weekend? (Yes/No): ')
+    return duration, category, is_weekend
+
+
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
@@ -173,6 +180,8 @@ def main():
     suitable = find_suitable_vehicles(vehicles, count, ac, wc, luggage)
     display_vehicles(suitable)
     get_vehicle_choice(suitable)
+
+    duration, category, is_weekend = get_booking_details()
 
 
 if __name__ == "__main__":
