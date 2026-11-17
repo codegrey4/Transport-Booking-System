@@ -115,7 +115,19 @@ def get_vehicle_choice(suitable_vehicles):
                 return suitable_vehicles[int(choice) - 1]
             print('Enter a valid number')
     return None
-  
+
+
+def get_service_fee(journey_type):
+    fees = {'Airport Transfer': 25.00, 'City Tour': 40.00,
+            'Business Travel': 15.00, 'Community Transport': 30.00}
+    return fees.get(journey_type)
+
+
+def get_discount(customer_category):
+    discounts = {'Student': 20.5, 'Community Organisation': 10.5,
+                 'Curtin Staff': 5.0, 'Visitor or Commercial': 0.0}
+    return discounts.get(customer_category)
+
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
