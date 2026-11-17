@@ -64,17 +64,45 @@ def ask_yes_no(question):
 
 def get_user_requirements():
     journey = get_journey_type()
-    pr_count = get_passenger_count()
+    passenger_count = get_passenger_count()
     air_conditioning = ask_yes_no('Do you need Air Conditioning (Yes/No): ')
     wheelchair_access = ask_yes_no('Do you need Wheelchair Access (Yes/No): ')
     luggage_space = ask_yes_no('Do you need Luggage Space (Yes/No): ')
 
-    return [journey, pr_count, air_conditioning, wheelchair_access, luggage_space]
+    return [journey, passenger_count, air_conditioning, wheelchair_access, luggage_space]
+
+
+def find_suitable_vehicles(vehicles, passenger_count, air_conditioning_required,
+                           wheelchair_access_required, luggage_space_required):
+    suitable_vehicles = []
+
+    for vehicle in vehicles:
+        if vehicle['passenger_capacity'] < passenger_count:
+            continue
+        if air_conditioning_required and not vehicle['air_conditioned']:
+            continue
+        if wheelchair_access_required and not vehicle['wheelchair_accessible']:
+            continue
+        if luggage_space_required and not vehicle['luggage_space']:
+            continue
+        suitable_vehicles.append(vehicle)
+
+    return suitable_vehicles
 
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
+
+    requirements = get_user_requirements()
+    suitable = find_suitable_vehicles(vehicles, requirements[1], requirements[2],
+                                      requirements[3], requirements[4])
+    print('\nSuitable vehicles:')
+    if suitable:
+        for i in suitable:
+            print(i)
+    else:
+        print('No suitable vehicles available.')
 
 
 if __name__ == "__main__":
