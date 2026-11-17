@@ -117,6 +117,31 @@ def get_vehicle_choice(suitable_vehicles):
     return None
 
 
+def get_duration():
+    print()
+    while True:
+        try:
+            duration = int(input('Enter hire duration: '))
+            if 1 <= duration <= 8:
+                return duration
+            print('Enter a valid duration.')
+        except ValueError:
+            print('Enter a valid duration.')
+
+
+def get_customer_category():
+    categories = ['Student', 'Community Organisation', 'Curtin Staff', 'Visitor or Commercial']
+    print()
+    print('Customer categories:')
+    for number, category in enumerate(categories, start=1):
+            print(f"{number}. {category}")
+    while True:
+        choice = input('Choose a category (1, 2, 3, 4): ')
+        if choice in ['1', '2', '3', '4']:
+            return categories[int(choice) - 1]
+        print('Enter a valid category.')
+
+
 def get_service_fee(journey_type):
     fees = {'Airport Transfer': 25.00, 'City Tour': 40.00,
             'Business Travel': 15.00, 'Community Transport': 30.00}
