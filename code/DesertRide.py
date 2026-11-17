@@ -28,16 +28,15 @@ def load_vehicles(filename):
 
 
 def get_journey_type():
-    print('''Available Journey Types -
-              1. Airport Transfer
-              2. City Tour
-              3. Business Travel
-              4. Community Transport''')
+    journey_types = ['Airport Transfer', 'City Tour', 'Business Travel', 'Community Transport']
     print()
+    print('Available Journey Types: ')
+    for number, journey in enumerate(journey_types, start=1):
+        print(f"{number}. {journey}")
     while True:
         choice = input('Choose a journey type (1, 2, 3, 4): ')
         if choice in ['1', '2', '3', '4']:
-            return choice
+            return journey_types[int(choice) - 1]
         print('Enter a valid journey type.')
 
 
