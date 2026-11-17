@@ -1,0 +1,132 @@
+#
+# DesertRide.py
+#
+
+import csv
+import os
+
+
+def load_vehicles(filename):
+    vehicles = []
+    try:
+        with open(filename, 'r', newline='') as file:
+            reader = csv.reader(file)
+            next(reader, None)  # skip the heading row
+            for row in reader:
+                vehicles.append({
+                    'id': row[0].strip(),
+                    'name': row[1].strip(),
+                    'passenger_capacity': int(row[2]),
+                    'air_conditioned': row[3].strip().lower() == "true",
+                    'wheelchair_accessible': row[4].strip().lower() == "true",
+                    'luggage_space': row[5].strip().lower() == "true",
+                    'hourly_rate': float(row[6]),
+                })
+    except OSError:
+        return []
+    return vehicles
+
+
+def get_journey_type():
+    print('''Available Journey Types -
+              1. Airport Transfer
+              2. City Tour
+              3. Business Travel
+              4. Community Transport''')
+    print()
+    while True:
+        choice = input('Choose a journey type (1, 2, 3, 4): ')
+        if choice in ['1', '2', '3', '4']:
+            return choice
+        print('Enter a valid journey type.')
+
+
+def get_passenger_count():
+    print()
+    while True:
+        count = input('Enter passenger count (1-12): ')
+        if count.isdigit() and 1 <= int(count) <= 12:
+            return int(count)
+        print('Enter a valid passenger count.')
+
+
+def ask_yes_no(question):
+    print()
+    while True:
+        answer = input(question).strip().lower()
+        if answer == 'yes':
+            return True
+        elif answer == 'no':
+            return False
+        else:
+            print('Please enter yes or no.')
+
+
+def get_requirements():
+    journey = get_journey_type()
+    passenger_count = get_passenger_count()
+    air_conditioning = ask_yes_no('Do you need Air Conditioning (Yes/No): ')
+    wheelchair_access = ask_yes_no('Do you need Wheelchair Access (Yes/No): ')
+    luggage_space = ask_yes_no('Do you need Luggage Space (Yes/No): ')
+
+    return [journey, passenger_count, air_conditioning, wheelchair_access, luggage_space]
+
+
+def find_suitable_vehicles(vehicles, passenger_count, air_conditioning_required,
+                           wheelchair_access_required, luggage_space_required):
+    suitable_vehicles = []
+
+    for vehicle in vehicles:
+        if vehicle['passenger_capacity'] < passenger_count:
+            continue
+        if air_conditioning_required and not vehicle['air_conditioned']:
+            continue
+        if wheelchair_access_required and not vehicle['wheelchair_accessible']:
+            continue
+        if luggage_space_required and not vehicle['luggage_space']:
+            continue
+        suitable_vehicles.append(vehicle)
+
+    return suitable_vehicles
+
+
+def display_vehicles(suitable_vehicles):
+    if suitable_vehicles:
+        print('\nSuitable vehicles:')
+        print(f"{'No.':<4}{'Vehicle':<22}{'Capacity':<10}{'Rate/hr':>8}")
+        print('-' * 45)
+
+        for number, vehicle in enumerate(suitable_vehicles, start=1):
+            name = vehicle['name']
+            capacity = vehicle['passenger_capacity']
+            rate = vehicle['hourly_rate']
+
+            print(f"{number:<4}{name:<22}{capacity:<10}{rate:>8.2f}")
+
+    else:
+        print('No vehicle meets your requirements.')
+
+
+def get_vehicle_choice(suitable_vehicles):
+    print()
+    if suitable_vehicles:
+        while True:
+            choice = input('Choose a vehicle (by number): ')
+            if choice.isdigit() and 1 <= int(choice) <= len(suitable_vehicles):
+                return suitable_vehicles[int(choice) - 1]
+            print('Enter a valid number')
+    return None
+  
+
+def main():
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
+
+    journey, count, ac, wc, luggage = get_requirements()
+    suitable = find_suitable_vehicles(vehicles, count, ac, wc, luggage)
+    display_vehicles(suitable)
+    get_vehicle_choice(suitable)
+
+
+if __name__ == "__main__":
+    main()
