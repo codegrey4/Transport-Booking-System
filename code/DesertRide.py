@@ -47,7 +47,7 @@ def get_passenger_count():
         count = input('Enter passenger count (1-12): ')
         if count.isdigit() and 1 <= int(count) <= 12:
             return int(count)
-        print('Enter a valid passenger count')
+        print('Enter a valid passenger count.')
 
 
 def ask_yes_no(question):
@@ -107,6 +107,17 @@ def display_vehicles(suitable_vehicles):
         print('No vehicle meets your requirements.')
 
 
+def get_vehicle_choice(suitable_vehicles):
+    print()
+    if suitable_vehicles:
+        while True:
+            choice = input('Choose a vehicle (by number): ')
+            if choice.isdigit() and 1 <= int(choice) <= len(suitable_vehicles):
+                return suitable_vehicles[int(choice) - 1]
+            print('Enter a valid number')
+    return None
+  
+
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
@@ -114,6 +125,7 @@ def main():
     journey, count, ac, wc, luggage = get_requirements()
     suitable = find_suitable_vehicles(vehicles, count, ac, wc, luggage)
     display_vehicles(suitable)
+    get_vehicle_choice(suitable)
 
 
 if __name__ == "__main__":
