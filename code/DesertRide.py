@@ -154,6 +154,13 @@ def get_discount(customer_category):
     return discounts.get(customer_category)
 
 
+def get_booking_details():
+    duration = get_duration()
+    category = get_customer_category()
+    is_weekend = ask_yes_no('Is the booking for a weekend? (Yes/No): ')
+    return duration, category, is_weekend
+
+
 def calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_weekend):
     base = hourly_rate * duration
     subtotal = base + service_fee
@@ -165,11 +172,24 @@ def calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_
     return total
 
 
-def get_booking_details():
-    duration = get_duration()
-    category = get_customer_category()
-    is_weekend = ask_yes_no('Is the booking for a weekend? (Yes/No): ')
-    return duration, category, is_weekend
+def booking_summary(vehicle_name, journey_type, duration,
+                          customer_category, is_weekend, total):
+    if is_weekend:
+        weekend = 'Yes'
+    else:
+        weekend = 'No'
+        
+    summary = (
+        f'Booking summary\n'
+        f'----------------------------\n'
+        f'Vehicle: {vehicle_name}\n'
+        f'Journey Type: {journey_type}\n'
+        f'Duration: {duration} hours\n'
+        f'Customer Category: {customer_category}\n'
+        f'Weekend Booking: {weekend}\n'
+        f'Total fare: ${total:.2f}\n'
+    )
+    return summary
 
 
 def main():
