@@ -121,7 +121,7 @@ def get_duration():
     print()
     while True:
         try:
-            duration = int(input('Enter hire duration: '))
+            duration = int(input('Enter hire duration (1-8 hours): '))
             if 1 <= duration <= 8:
                 return duration
             print('Enter a valid duration.')
@@ -134,7 +134,7 @@ def get_customer_category():
     print()
     print('Customer categories:')
     for number, category in enumerate(categories, start=1):
-            print(f"{number}. {category}")
+        print(f"{number}. {category}")
     while True:
         choice = input('Choose a category (1, 2, 3, 4): ')
         if choice in ['1', '2', '3', '4']:
@@ -172,13 +172,12 @@ def calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_
     return total
 
 
-def booking_summary(vehicle_name, journey_type, duration,
-                          customer_category, is_weekend, total):
+def booking_summary(vehicle_name, journey_type, duration, customer_category, is_weekend, total):
     if is_weekend:
         weekend = 'Yes'
     else:
         weekend = 'No'
-        
+
     summary = (
         f'Booking summary\n'
         f'----------------------------\n'
@@ -190,6 +189,15 @@ def booking_summary(vehicle_name, journey_type, duration,
         f'Total fare: ${total:.2f}\n'
     )
     return summary
+
+
+def save_summary(summary, filename):
+    try:
+        with open(filename, 'w') as file:
+            file.write(summary)
+        return True
+    except OSError:
+        return False
 
 
 def main():
