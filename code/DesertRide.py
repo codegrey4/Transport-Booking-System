@@ -43,10 +43,13 @@ def get_journey_type():
 def get_passenger_count():
     print()
     while True:
-        count = input('Enter passenger count (1-12): ')
-        if count.isdigit() and 1 <= int(count) <= 12:
-            return int(count)
-        print('Enter a valid passenger count.')
+        try:
+            count = int(input('Enter passenger count (1-12): '))
+            if 1 <= count <= 12:
+                return count
+            print('Enter a valid passenger count.')
+        except ValueError:
+            print('Enter a valid passenger count.')
 
 
 def ask_yes_no(question):
@@ -108,13 +111,14 @@ def display_vehicles(suitable_vehicles):
 
 def get_vehicle_choice(suitable_vehicles):
     print()
-    if suitable_vehicles:
-        while True:
-            choice = input('Choose a vehicle (by number): ')
-            if choice.isdigit() and 1 <= int(choice) <= len(suitable_vehicles):
-                return suitable_vehicles[int(choice) - 1]
+    while True:
+        try:
+            choice = int(input('Choose a vehicle (by number): '))
+            if 1 <= choice <= len(suitable_vehicles):
+                return suitable_vehicles[choice - 1]
             print('Enter a valid number')
-    return None
+        except ValueError:
+            print('Enter a valid number')
 
 
 def get_duration():
