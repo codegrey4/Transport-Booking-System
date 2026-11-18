@@ -24,7 +24,8 @@ This approach suits the project because the two required features can be develop
 | `feature/calculate-estimate` | Calculate the booking estimate for a selected vehicle | The estimate matches hand-calculated totals for sample bookings, including discounts and the weekend surcharge |
 | `main-func` | Add `main()` so the program runs the whole booking from start to finish | The program runs end to end in Linux, from the first prompt to the saved booking summary |
 | `refactor/modularity` | Fix issues found in the modularity review | All functionality still works as before the refactoring |
-| `test/black-box-white-box` | Implement the black-box and white-box tests | All tests have been run and their results recorded |
+| `test/black-box` | Design and implement the black-box tests (equivalence partitioning and boundary value analysis) | All tests have been run and their results recorded |
+| `test/white-box` | Design and implement the white-box tests for at least two modules covering two control-structure types | All tests have been run and their results recorded |
 | `fix/<short-description>` | One short-lived branch per bug, created when the bug is found | The bug is fixed and checked again by running the program, and a test that covers it passes once the tests exist |
 | `refactor/<short-description>` | One short-lived branch per small code cleanup that does not change behaviour | The program behaves exactly as before: it runs in Linux and the affected tests or sample runs give the same results |
 
