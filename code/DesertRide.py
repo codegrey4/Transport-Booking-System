@@ -44,6 +44,19 @@ def choose_from_menu(heading, options, prompt, error_msg):
         print(error_msg)
 
 
+def ask_number(prompt, low, high, error_msg):
+    print()
+    while True:
+        try:
+            value = int(input(prompt))
+        except ValueError:
+            print(error_msg)
+            continue
+        if low <= value <= high:
+            return value
+        print(error_msg)
+
+
 def ask_yes_no(question):
     print()
     while True:
@@ -57,23 +70,16 @@ def ask_yes_no(question):
 
 
 def get_journey_type():
-    journey_types = ['Airport Transfer', 'City Tour', 'Business Travel', 
+    journey_types = ['Airport Transfer', 'City Tour', 'Business Travel',
                      'Community Transport']
-    return choose_from_menu('Available journey types: ', journey_types,
+    return choose_from_menu('Available Journey Types: ', journey_types,
                             'Choose a journey type (1, 2, 3, 4): ',
                             'Enter a valid journey type.')
 
 
 def get_passenger_count():
-    print()
-    while True:
-        try:
-            count = int(input('Enter passenger count (1-12): '))
-            if 1 <= count <= 12:
-                return count
-            print('Enter a valid passenger count.')
-        except ValueError:
-            print('Enter a valid passenger count.')
+    return ask_number('Enter passenger count (1-12): ', 1, 12,
+                      'Enter a valid passenger count.')
 
 
 def get_requirements():
@@ -122,32 +128,19 @@ def display_vehicles(suitable_vehicles):
 
 
 def get_vehicle_choice(suitable_vehicles):
-    print()
-    while True:
-        try:
-            choice = int(input('Choose a vehicle (by number): '))
-            if 1 <= choice <= len(suitable_vehicles):
-                return suitable_vehicles[choice - 1]
-            print('Enter a valid number')
-        except ValueError:
-            print('Enter a valid number')
+    choice = ask_number('Choose a vehicle (by number): ', 1,
+                        len(suitable_vehicles), 'Enter a valid number')
+    return suitable_vehicles[choice - 1]
 
 
 def get_duration():
-    print()
-    while True:
-        try:
-            duration = int(input('Enter hire duration (1-8 hours): '))
-            if 1 <= duration <= 8:
-                return duration
-            print('Enter a valid duration.')
-        except ValueError:
-            print('Enter a valid duration.')
+    return ask_number('Enter hire duration (1-8 hours): ', 1, 8,
+                      'Enter a valid duration.')
 
 
 def get_customer_category():
     categories = ['Student', 'Community Organisation', 'Curtin Staff', 'Visitor or Commercial']
-    return choose_from_menu('Customer categories:', categories,
+    return choose_from_menu('Customer Categories:', categories,
                             'Choose a category (1, 2, 3, 4): ',
                             'Enter a valid category.')
 
