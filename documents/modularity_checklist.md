@@ -68,23 +68,23 @@ The five modules now depend on two helpers, which slightly increases coupling. T
 | Module | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 `load_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 2 `get_journey_type` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 3 `get_passenger_count` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 2 `choose_from_menu` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 3 `ask_number` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 | 4 `ask_yes_no` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 5 `get_requirements` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 6 `find_suitable_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 7 `display_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 8 `get_vehicle_choice` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 9 `get_duration` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 10 `get_customer_category` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 11 `get_service_fee` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 12 `get_discount` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 13 `get_booking_details` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 14 `calculate_estimate` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 15 `booking_summary` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 16 `save_summary` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 17 `main` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 18 `choose_from_menu` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| 19 `ask_number` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 5 `get_journey_type` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6 `get_passenger_count` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 7 `get_requirements` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 8 `find_suitable_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 9 `display_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 10 `get_vehicle_choice` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 11 `get_duration` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 12 `get_customer_category` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 13 `get_service_fee` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 14 `get_discount` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 15 `get_booking_details` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 16 `calculate_estimate` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 17 `booking_summary` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 18 `save_summary` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 19 `main` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 
 All 19 modules now pass every question on the checklist.

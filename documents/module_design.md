@@ -7,7 +7,7 @@ The program has four stages.
 3. It finds, shows and lets the user choose a suitable vehicle, then calculates the estimate.
 4. It makes a booking summary, prints it and saves it to a file.
 
-Each stage is made of small modules so that each one can be tested on its own. The `main()` module runs the stages in order. The program has 17 modules in total.
+Each stage is made of small modules so that each one can be tested on its own. The `main()` module runs the stages in order. The program has 19 modules in total.
 
 ## Module descriptions
 
@@ -23,29 +23,29 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | Reads the file vehicles.csv. Uses the csv module. |
 | Exceptions / error handling | If the file is missing or cannot be read (OSError), returns an empty list so the program does not crash. Malformed rows are not checked as the rows in vehicles.csv are correct. |
 
-### Module 2: get_journey_type
+### Module 2: choose_from_menu
 
 | Item | Description |
 |---|---|
-| Module name | `get_journey_type()` |
-| Purpose | Asks the user to choose a journey type from a numbered menu. |
-| Imports / inputs | Keyboard input (the menu number). |
-| Exports / outputs | Journey type name (string). Prints the menu and any error message to the console. |
-| Behavior | Prints the four journey types numbered 1 to 4 and asks for a number. Accepts only the text 1, 2, 3 or 4. Returns the matching journey type name. |
+| Module name | `choose_from_menu(heading, options, prompt, error_msg)` |
+| Purpose | Shows a numbered menu and asks the user to choose one option. |
+| Imports / inputs | heading (string), options (list of strings), prompt (string), error_msg (string). Keyboard input (the menu number). |
+| Exports / outputs | The chosen option (string). Prints the heading, the numbered options and any error message to the console. |
+| Behavior | Prints the heading and the options numbered from 1, then asks for a number. Accepts only the text of a number from 1 to the number of options. Returns the matching option. |
 | Dependencies | None. Uses the `input()` function. |
-| Exceptions / error handling | Any other entry prints "Enter a valid journey type." and asks again. The program does not crash. Validation is done here, so no separate validation module is needed. |
+| Exceptions / error handling | Any other entry prints the error message and asks again. The program does not crash. |
 
-### Module 3: get_passenger_count
+### Module 3: ask_number
 
 | Item | Description |
 |---|---|
-| Module name | `get_passenger_count()` |
-| Purpose | Asks the user for the number of passengers. |
-| Imports / inputs | Keyboard input (typed text). |
-| Exports / outputs | Passenger count (integer from 1 to 12). Prints any error message to the console. |
-| Behavior | Asks for a number and converts it with `int()`. Returns it if it is from 1 to 12 inclusive. |
+| Module name | `ask_number(prompt, low, high, error_msg)` |
+| Purpose | Asks the user for a whole number within a range. |
+| Imports / inputs | prompt (string), low (integer), high (integer), error_msg (string). Keyboard input (typed text). |
+| Exports / outputs | The number entered (integer from low to high). Prints any error message to the console. |
+| Behavior | Asks for a number and converts it with `int()`. Returns it if it is from low to high inclusive. |
 | Dependencies | None. Uses the `input()` function. |
-| Exceptions / error handling | Text that is not a whole number (ValueError) or a number outside 1 to 12 prints "Enter a valid passenger count." and asks again. The program does not crash. |
+| Exceptions / error handling | Text that is not a whole number (ValueError), or a number outside the range, prints the error message and asks again. The program does not crash. |
 
 ### Module 4: ask_yes_no
 
@@ -59,7 +59,31 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | None. Uses the `input()` function. |
 | Exceptions / error handling | Any other answer prints "Please enter yes or no." and asks again. |
 
-### Module 5: get_requirements
+### Module 5: get_journey_type
+
+| Item | Description |
+|---|---|
+| Module name | `get_journey_type()` |
+| Purpose | Asks the user to choose a journey type from a numbered menu. |
+| Imports / inputs | Keyboard input (the menu number), through `choose_from_menu`. |
+| Exports / outputs | Journey type name (string). Prints the menu and any error message to the console. |
+| Behavior | Holds the four journey types (Airport Transfer, City Tour, Business Travel, Community Transport) and calls `choose_from_menu` to show them numbered 1 to 4 and ask for a number. Returns the matching journey type name. |
+| Dependencies | `choose_from_menu`. |
+| Exceptions / error handling | Any other entry prints "Enter a valid journey type." and asks again, handled by `choose_from_menu`. The program does not crash. Validation is done through `choose_from_menu`, so no separate validation module is needed. |
+
+### Module 6: get_passenger_count
+
+| Item | Description |
+|---|---|
+| Module name | `get_passenger_count()` |
+| Purpose | Asks the user for the number of passengers. |
+| Imports / inputs | Keyboard input (typed text), through `ask_number`. |
+| Exports / outputs | Passenger count (integer from 1 to 12). Prints any error message to the console. |
+| Behavior | Calls `ask_number` with the range 1 to 12 and returns the number it gives back. |
+| Dependencies | `ask_number`. |
+| Exceptions / error handling | Text that is not a whole number (ValueError) or a number outside 1 to 12 prints "Enter a valid passenger count." and asks again, handled by `ask_number`. The program does not crash. |
+
+### Module 7: get_requirements
 
 | Item | Description |
 |---|---|
@@ -71,7 +95,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | `get_journey_type`, `get_passenger_count`, `ask_yes_no`. |
 | Exceptions / error handling | None of its own. The modules it calls re-ask until each value is valid, so the returned values are always valid. |
 
-### Module 6: find_suitable_vehicles
+### Module 8: find_suitable_vehicles
 
 | Item | Description |
 |---|---|
@@ -83,7 +107,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | Vehicle records from `load_vehicles`. |
 | Exceptions / error handling | An empty vehicles list returns an empty list. No exception is raised. |
 
-### Module 7: display_vehicles
+### Module 9: display_vehicles
 
 | Item | Description |
 |---|---|
@@ -95,43 +119,43 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | The output of `find_suitable_vehicles`. |
 | Exceptions / error handling | An empty list is handled by the message. |
 
-### Module 8: get_vehicle_choice
+### Module 10: get_vehicle_choice
 
 | Item | Description |
 |---|---|
 | Module name | `get_vehicle_choice(suitable_vehicles)` |
 | Purpose | Asks the user to choose one suitable vehicle by its number. |
-| Imports / inputs | suitable_vehicles (list). Keyboard input (the chosen number). |
+| Imports / inputs | suitable_vehicles (list). Keyboard input (the chosen number), through `ask_number`. |
 | Exports / outputs | The chosen vehicle record. |
-| Behavior | Asks for a number and converts it with `int()`. Accepts a whole number from 1 to the length of the list and returns the matching vehicle. |
-| Dependencies | The list from `find_suitable_vehicles`. Requires a list that is not empty. `main` checks this before calling. |
-| Exceptions / error handling | Text that is not a whole number (ValueError), or a number out of range, prints "Enter a valid number" and asks again. The program does not crash. |
+| Behavior | Calls `ask_number` with the range 1 to the length of the list and returns the vehicle at that number. |
+| Dependencies | `ask_number`. The list from `find_suitable_vehicles`. Requires a list that is not empty. `main` checks this before calling. |
+| Exceptions / error handling | Text that is not a whole number (ValueError), or a number out of range, prints "Enter a valid number" and asks again, handled by `ask_number`. The program does not crash. |
 
-### Module 9: get_duration
+### Module 11: get_duration
 
 | Item | Description |
 |---|---|
 | Module name | `get_duration()` |
 | Purpose | Asks the user for the hire duration in hours. |
-| Imports / inputs | Keyboard input (typed text). |
+| Imports / inputs | Keyboard input (typed text), through `ask_number`. |
 | Exports / outputs | Duration (integer from 1 to 8). Prints any error message to the console. |
-| Behavior | Asks for a number and converts it with `int()`. Returns it if it is from 1 to 8 inclusive. |
-| Dependencies | None. Uses the `input()` function. |
-| Exceptions / error handling | Text that is not a whole number (ValueError) or a number outside 1 to 8 prints "Enter a valid duration." and asks again. The program does not crash. |
+| Behavior | Calls `ask_number` with the range 1 to 8 and returns the number it gives back. |
+| Dependencies | `ask_number`. |
+| Exceptions / error handling | Text that is not a whole number (ValueError) or a number outside 1 to 8 prints "Enter a valid duration." and asks again, handled by `ask_number`. The program does not crash. |
 
-### Module 10: get_customer_category
+### Module 12: get_customer_category
 
 | Item | Description |
 |---|---|
 | Module name | `get_customer_category()` |
 | Purpose | Asks the user to choose a customer category from a numbered menu. |
-| Imports / inputs | Keyboard input (the menu number). |
+| Imports / inputs | Keyboard input (the menu number), through `choose_from_menu`. |
 | Exports / outputs | Customer category name (string). Prints the menu and any error message to the console. |
-| Behavior | Prints the four categories numbered 1 to 4 and asks for a number. Accepts only the text 1, 2, 3 or 4. Returns the matching category name. |
-| Dependencies | None. Uses the `input()` function. |
-| Exceptions / error handling | Any other entry prints "Enter a valid category." and asks again. The program does not crash. |
+| Behavior | Holds the four customer categories (Student, Community Organisation, Curtin Staff, Visitor or Commercial) and calls `choose_from_menu` to show them numbered 1 to 4 and ask for a number. Returns the matching category name. |
+| Dependencies | `choose_from_menu`. |
+| Exceptions / error handling | Any other entry prints "Enter a valid category." and asks again, handled by `choose_from_menu`. The program does not crash. |
 
-### Module 11: get_service_fee
+### Module 13: get_service_fee
 
 | Item | Description |
 |---|---|
@@ -143,7 +167,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | The fixed fee table inside this module. |
 | Exceptions / error handling | An unknown journey type returns None. `main` only passes a journey type from the menu, so this should not happen. |
 
-### Module 12: get_discount
+### Module 14: get_discount
 
 | Item | Description |
 |---|---|
@@ -155,7 +179,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | The fixed discount table inside this module. |
 | Exceptions / error handling | An unknown category returns None. `main` only passes a category from the menu, so this should not happen. |
 
-### Module 13: get_booking_details
+### Module 15: get_booking_details
 
 | Item | Description |
 |---|---|
@@ -167,7 +191,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | `get_duration`, `get_customer_category`, `ask_yes_no`. |
 | Exceptions / error handling | None of its own. The modules it calls re-ask until each value is valid. |
 
-### Module 14: calculate_estimate
+### Module 16: calculate_estimate
 
 | Item | Description |
 |---|---|
@@ -179,7 +203,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | Values passed in by `main`. |
 | Exceptions / error handling | Assumes its inputs are valid, because the input modules check them first. |
 
-### Module 15: booking_summary
+### Module 17: booking_summary
 
 | Item | Description |
 |---|---|
@@ -191,7 +215,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | Values passed in by `main`. |
 | Exceptions / error handling | None needed, because the inputs are valid before this is called. |
 
-### Module 16: save_summary
+### Module 18: save_summary
 
 | Item | Description |
 |---|---|
@@ -203,7 +227,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Dependencies | None beyond the file system. |
 | Exceptions / error handling | If writing fails (OSError), returns False so `main` can show a message instead of crashing. |
 
-### Module 17: main
+### Module 19: main
 
 | Item | Description |
 |---|---|
@@ -220,9 +244,11 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Module | Input method | Output method | Data types |
 |---|---|---|---|
 | `load_vehicles` | File input (vehicles.csv), parameter | Return value | String, integer, float, boolean, list |
+| `choose_from_menu` | Keyboard, parameter | Return value, console output | String, list |
+| `ask_number` | Keyboard, parameter | Return value, console output | Integer, string |
+| `ask_yes_no` | Keyboard, parameter | Return value, console output | String, boolean |
 | `get_journey_type` | Keyboard | Return value, console output | String |
 | `get_passenger_count` | Keyboard | Return value, console output | Integer |
-| `ask_yes_no` | Keyboard, parameter | Return value, console output | String, boolean |
 | `get_requirements` | Keyboard through called modules | Return value | List, string, integer, boolean |
 | `find_suitable_vehicles` | Parameter | Return value | List, integer, boolean |
 | `display_vehicles` | Parameter | Console output | List, string |
@@ -247,7 +273,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 
 ## Assumptions
 
-- Menu choices (journey type and customer category) must be exactly 1, 2, 3 or 4.
+- Menu choices (journey type and customer category, entered through `choose_from_menu`) must be exactly 1, 2, 3 or 4.
 - Yes or no answers are matched ignoring case and surrounding spaces.
 - Numeric entries (passenger count, duration, vehicle number) must be whole numbers within their range. Anything else is asked for again.
 - Invalid entries are asked for again at the keyboard, and the program does not stop.
