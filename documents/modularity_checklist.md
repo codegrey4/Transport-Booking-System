@@ -16,8 +16,6 @@
 
 ## Review results
 
-Yes means the module passes the question. No means an issue, which is described in the issues table below.
-
 | Module | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 `load_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
@@ -40,7 +38,7 @@ Yes means the module passes the question. No means an issue, which is described 
 
 ## Issues found
 
-| Item | Checklist question | Modules | Description of the issue |
+| Item | Checklist question | Modules | Description of  issue |
 |---|---|---|---|
 | 1 | C7 | `get_journey_type`, `get_customer_category` | Both modules do the same thing. Each prints a numbered menu, loops until the user enters 1 to 4 and returns the chosen name. Only the list of options and the prompt text differ. |
 | 2 | C7 | `get_passenger_count`, `get_duration`, `get_vehicle_choice` | All three repeat the same loop. Each converts the input with `int()`, checks it is within a range, prints an error message and asks again if it is not. Only the prompt, the range and the message differ. |
