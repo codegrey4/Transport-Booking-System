@@ -14,12 +14,12 @@ def load_vehicles(filename):
             next(reader, None)  # skip the heading row
             for row in reader:
                 vehicles.append({
-                    'id': row[0].strip(),
-                    'name': row[1].strip(),
+                    'id': row[0],
+                    'name': row[1],
                     'passenger_capacity': int(row[2]),
-                    'air_conditioned': row[3].strip().lower() == "true",
-                    'wheelchair_accessible': row[4].strip().lower() == "true",
-                    'luggage_space': row[5].strip().lower() == "true",
+                    'air_conditioned': row[3] == "true",
+                    'wheelchair_accessible': row[4] == "true",
+                    'luggage_space': row[5] == "true",
                     'hourly_rate': float(row[6]),
                 })
     except OSError:
