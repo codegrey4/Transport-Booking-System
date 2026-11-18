@@ -26,6 +26,7 @@ This approach suits the project because the two required features can be develop
 | `refactor/modularity` | Fix issues found in the modularity review | All functionality still works as before the refactoring |
 | `test/black-box-white-box` | Implement the black-box and white-box tests | All tests have been run and their results recorded |
 | `fix/<short-description>` | One short-lived branch per bug, created when the bug is found | The bug is fixed and checked again by running the program, and a test that covers it passes once the tests exist |
+| `refactor/<short-description>` | One short-lived branch per small code cleanup that does not change behaviour | The program behaves exactly as before: it runs in Linux and the affected tests or sample runs give the same results |
 
 Documentation (plans, design notes and the report) will be committed directly to `master`, as it does not affect the running code.
 
