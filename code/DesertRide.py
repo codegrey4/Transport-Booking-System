@@ -27,29 +27,21 @@ def load_vehicles(filename):
     return vehicles
 
 
-def get_journey_type():
-    journey_types = ['Airport Transfer', 'City Tour', 'Business Travel', 'Community Transport']
+def choose_from_menu(heading, options, prompt, error_msg):
     print()
-    print('Available Journey Types: ')
-    for number, journey in enumerate(journey_types, start=1):
-        print(f"{number}. {journey}")
-    while True:
-        choice = input('Choose a journey type (1, 2, 3, 4): ')
-        if choice in ['1', '2', '3', '4']:
-            return journey_types[int(choice) - 1]
-        print('Enter a valid journey type.')
+    print(heading)
+    for number, option in enumerate(options, start=1):
+        print(f"{number}. {option}")
 
+    valid_choices = []
+    for i in range(1, len(options) + 1):
+        valid_choices.append(str(i))
 
-def get_passenger_count():
-    print()
     while True:
-        try:
-            count = int(input('Enter passenger count (1-12): '))
-            if 1 <= count <= 12:
-                return count
-            print('Enter a valid passenger count.')
-        except ValueError:
-            print('Enter a valid passenger count.')
+        choice = input(prompt)
+        if choice in valid_choices:
+            return options[int(choice) - 1]
+        print(error_msg)
 
 
 def ask_yes_no(question):
@@ -62,6 +54,26 @@ def ask_yes_no(question):
             return False
         else:
             print('Please enter yes or no.')
+
+
+def get_journey_type():
+    journey_types = ['Airport Transfer', 'City Tour', 'Business Travel', 
+                     'Community Transport']
+    return choose_from_menu('Available journey types: ', journey_types,
+                            'Choose a journey type (1, 2, 3, 4): ',
+                            'Enter a valid journey type.')
+
+
+def get_passenger_count():
+    print()
+    while True:
+        try:
+            count = int(input('Enter passenger count (1-12): '))
+            if 1 <= count <= 12:
+                return count
+            print('Enter a valid passenger count.')
+        except ValueError:
+            print('Enter a valid passenger count.')
 
 
 def get_requirements():
@@ -135,15 +147,9 @@ def get_duration():
 
 def get_customer_category():
     categories = ['Student', 'Community Organisation', 'Curtin Staff', 'Visitor or Commercial']
-    print()
-    print('Customer categories:')
-    for number, category in enumerate(categories, start=1):
-        print(f"{number}. {category}")
-    while True:
-        choice = input('Choose a category (1, 2, 3, 4): ')
-        if choice in ['1', '2', '3', '4']:
-            return categories[int(choice) - 1]
-        print('Enter a valid category.')
+    return choose_from_menu('Customer categories:', categories,
+                            'Choose a category (1, 2, 3, 4): ',
+                            'Enter a valid category.')
 
 
 def get_service_fee(journey_type):
