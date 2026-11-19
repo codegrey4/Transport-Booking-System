@@ -113,7 +113,7 @@ def find_suitable_vehicles(vehicles, passenger_count, air_conditioning_required,
 def display_vehicles(suitable_vehicles):
     if suitable_vehicles:
         print('\nSuitable vehicles:')
-        print(f"{'No.':<4}{'Vehicle':<22}{'Capacity':<10}{'Rate/hr':>8}")
+        print(f"{'No.':<4}{'Vehicle':<22}{'Capacity':<10}{'Rate($)/hr':>8}")
         print('-' * 45)
 
         for number, vehicle in enumerate(suitable_vehicles, start=1):
