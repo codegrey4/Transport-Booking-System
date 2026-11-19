@@ -125,6 +125,67 @@ class TestBlackBox(unittest.TestCase):
         self.assertEqual(False, actual, 'B14 returned answer')
         self.assertEqual(1, output.count('Please enter yes or no.'), 'B14 error message printed once')
 
+    def testGetJourneyType(self):
+        # B15 - Airport Transfer
+        actual, output = self.callWithInput(DesertRide.get_journey_type, '1')
+        self.assertEqual('Airport Transfer', actual, 'B15 returned journey type')
 
+        # B16 - City Tour
+        actual, output = self.callWithInput(DesertRide.get_journey_type, '2')
+        self.assertEqual('City Tour', actual, 'B16 returned journey type')
+
+        # B17 - Business Travel
+        actual, output = self.callWithInput(DesertRide.get_journey_type, '3')
+        self.assertEqual('Business Travel', actual, 'B17 returned journey type')
+
+        # B18 - Community Transport
+        actual, output = self.callWithInput(DesertRide.get_journey_type, '4')
+        self.assertEqual('Community Transport', actual, 'B18 returned journey type')
+
+        # B19 - Invalid journey entry
+        actual, output = self.callWithInput(DesertRide.get_journey_type, '5\n1')
+        self.assertEqual('Airport Transfer', actual, 'B19 returned journey type')
+        self.assertEqual(1, output.count('Enter a valid journey type.'),
+                         'B19 error message printed once')
+
+    def testGetPassengerCount(self):
+        error_msg = 'Enter a valid passenger count.'
+
+        # B20 - Valid count
+        actual, output = self.callWithInput(DesertRide.get_passenger_count, '6')
+        self.assertEqual(6, actual, 'B20 returned count')
+        self.assertIsInstance(actual, int, 'B20 returned an integer')
+
+        # B21 - Not a number
+        actual, output = self.callWithInput(DesertRide.get_passenger_count, 'abc\n6')
+        self.assertEqual(6, actual, 'B21 returned count')
+        self.assertEqual(1, output.count(error_msg), 'B21 error message printed once')
+
+        # B22 - Just below lowest count
+        actual, output = self.callWithInput(DesertRide.get_passenger_count, '0\n6')
+        self.assertEqual(6, actual, 'B22 returned count')
+        self.assertEqual(1, output.count(error_msg), 'B22 error message printed once')
+
+        # B23 - Lowest valid count
+        actual, output = self.callWithInput(DesertRide.get_passenger_count, '1')
+        self.assertEqual(1, actual, 'B23 returned count')
+
+        # B24 - Just above lowest count
+        actual, output = self.callWithInput(DesertRide.get_passenger_count, '2')
+        self.assertEqual(2, actual, 'B24 returned count')
+
+        # B25 - Just below highest count
+        actual, output = self.callWithInput(DesertRide.get_passenger_count, '11')
+        self.assertEqual(11, actual, 'B25 returned count')
+
+        # B26 - Highest valid count
+        actual, output = self.callWithInput(DesertRide.get_passenger_count, '12')
+        self.assertEqual(12, actual, 'B26 returned count')
+
+        # B27 - Just above highest count
+        actual, output = self.callWithInput(DesertRide.get_passenger_count, '13\n6')
+        self.assertEqual(6, actual, 'B27 returned count')
+        self.assertEqual(1, output.count(error_msg), 'B27 error message printed once')
+        
 if __name__ == '__main__':
     unittest.main()
