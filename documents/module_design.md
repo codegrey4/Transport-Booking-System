@@ -126,10 +126,10 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Module name | `get_vehicle_choice(suitable_vehicles)` |
 | Purpose | Asks the user to choose one suitable vehicle by its number. |
 | Imports / inputs | suitable_vehicles (list). Keyboard input (the chosen number), through `ask_number`. |
-| Exports / outputs | The chosen vehicle record. |
-| Behavior | Calls `ask_number` with the range 1 to the length of the list and returns the vehicle at that number. |
-| Dependencies | `ask_number`. The list from `find_suitable_vehicles`. Requires a list that is not empty. `main` checks this before calling. |
-| Exceptions / error handling | Text that is not a whole number (ValueError), or a number out of range, prints "Enter a valid number" and asks again, handled by `ask_number`. The program does not crash. |
+| Exports / outputs | The chosen vehicle record, or None if the list is empty. |
+| Behavior | If the list is empty, returns None without asking. Otherwise calls `ask_number` with the range 1 to the length of the list and returns the vehicle at that number. |
+| Dependencies | `ask_number`. The list from `find_suitable_vehicles`. |
+| Exceptions / error handling | An empty list returns None, so the program never waits for a number that cannot be valid. Text that is not a whole number (ValueError), or a number out of range, prints "Enter a valid number" and asks again, handled by `ask_number`. The program does not crash. |
 
 ### Module 11: get_duration
 
