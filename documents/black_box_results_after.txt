@@ -1,0 +1,24 @@
+testAskNumber (black_box_tests.TestBlackBox.testAskNumber) ... ok
+testAskYesNo (black_box_tests.TestBlackBox.testAskYesNo) ... ok
+testBookingSummary (black_box_tests.TestBlackBox.testBookingSummary) ... ok
+testCalculateEstimate (black_box_tests.TestBlackBox.testCalculateEstimate) ... ok
+testChooseFromMenu (black_box_tests.TestBlackBox.testChooseFromMenu) ... ok
+testDisplayVehicles (black_box_tests.TestBlackBox.testDisplayVehicles) ... ok
+testFindSuitableVehicles (black_box_tests.TestBlackBox.testFindSuitableVehicles) ... ok
+testGetBookingDetails (black_box_tests.TestBlackBox.testGetBookingDetails) ... ok
+testGetCustomerCategory (black_box_tests.TestBlackBox.testGetCustomerCategory) ... ok
+testGetDiscount (black_box_tests.TestBlackBox.testGetDiscount) ... ok
+testGetDuration (black_box_tests.TestBlackBox.testGetDuration) ... ok
+testGetJourneyType (black_box_tests.TestBlackBox.testGetJourneyType) ... ok
+testGetPassengerCount (black_box_tests.TestBlackBox.testGetPassengerCount) ... ok
+testGetRequirements (black_box_tests.TestBlackBox.testGetRequirements) ... ok
+testGetServiceFee (black_box_tests.TestBlackBox.testGetServiceFee) ... ok
+testGetVehicleChoice (black_box_tests.TestBlackBox.testGetVehicleChoice) ... ok
+testLoadVehicles (black_box_tests.TestBlackBox.testLoadVehicles) ... ok
+testMain (black_box_tests.TestBlackBox.testMain) ... ok
+testSaveSummary (black_box_tests.TestBlackBox.testSaveSummary) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.009s
+
+OK
