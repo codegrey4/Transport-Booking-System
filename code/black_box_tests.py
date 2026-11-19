@@ -52,11 +52,11 @@ class TestBlackBox(unittest.TestCase):
         heading = 'Colours'
         options = ['Red', 'Green', 'Blue']
         prompt = 'Choose: '
-        errorMsg = 'Invalid choice.'
+        error_msg = 'Invalid choice.'
 
         # B04 - Valid menu number
         actual, output = self.callWithInput(DesertRide.choose_from_menu, '2',
-                                            heading, options, prompt, errorMsg)
+                                            heading, options, prompt, error_msg)
         self.assertEqual('Green', actual, 'B04 returned option')
         self.assertIn('Colours', output, 'B04 heading shown')
         self.assertIn('1. Red', output, 'B04 option 1 shown')
@@ -65,15 +65,66 @@ class TestBlackBox(unittest.TestCase):
 
         # B05 - Number out of range
         actual, output = self.callWithInput(DesertRide.choose_from_menu, '4\n2',
-                                            heading, options, prompt, errorMsg)
+                                            heading, options, prompt, error_msg)
         self.assertEqual('Green', actual, 'B05 returned option')
-        self.assertEqual(1, output.count(errorMsg), 'B05 error message printed once')
+        self.assertEqual(1, output.count(error_msg), 'B05 error message printed once')
 
         # B06 - Not a number
         actual, output = self.callWithInput(DesertRide.choose_from_menu, 'abc\n2',
-                                            heading, options, prompt, errorMsg)
+                                            heading, options, prompt, error_msg)
         self.assertEqual('Green', actual, 'B06 returned option')
-        self.assertEqual(1, output.count(errorMsg), 'B06 error message printed once')
+        self.assertEqual(1, output.count(error_msg), 'B06 error message printed once')
+
+    def testAskNumber(self):
+        prompt = 'Enter: '
+        low = 5
+        high = 15
+        error_msg = 'Invalid number.'
+
+        # B07 - Number in range
+        actual, output = self.callWithInput(DesertRide.ask_number, '10',
+                                            prompt, low, high, error_msg)
+        self.assertEqual(10, actual, 'B07 returned number')
+        self.assertIsInstance(actual, int, 'B07 returned an integer')
+
+        # B08 - Number below range
+        actual, output = self.callWithInput(DesertRide.ask_number, '2\n10',
+                                            prompt, low, high, error_msg)
+        self.assertEqual(10, actual, 'B08 returned number')
+        self.assertEqual(1, output.count(error_msg), 'B08 error message printed once')
+
+        # B09 - Number above range
+        actual, output = self.callWithInput(DesertRide.ask_number, '20\n10',
+                                            prompt, low, high, error_msg)
+        self.assertEqual(10, actual, 'B09 returned number')
+        self.assertEqual(1, output.count(error_msg), 'B09 error message printed once')
+
+        # B10 - Not a number
+        actual, output = self.callWithInput(DesertRide.ask_number, 'abc\n10',
+                                            prompt, low, high, error_msg)
+        self.assertEqual(10, actual, 'B10 returned number')
+        self.assertEqual(1, output.count(error_msg), 'B10 error message printed once')
+    
+    def testAskYesNo(self):
+        question = 'Ok? '
+
+        # B11 - Valid - yes
+        actual, output = self.callWithInput(DesertRide.ask_yes_no, 'yes', question)
+        self.assertEqual(True, actual, 'B11 returned answer')
+
+        # B12 - Valid - no
+        actual, output = self.callWithInput(DesertRide.ask_yes_no, 'no', question)
+        self.assertEqual(False, actual, 'B12 returned answer')
+
+        # B13 - Yes with capitals and spaces
+        actual, output = self.callWithInput(DesertRide.ask_yes_no, '  YES ', question)
+        self.assertEqual(True, actual, 'B13 returned answer')
+
+        # B14 - Other answer
+        actual, output = self.callWithInput(DesertRide.ask_yes_no, 'maybe\nno', question)
+        self.assertEqual(False, actual, 'B14 returned answer')
+        self.assertEqual(1, output.count('Please enter yes or no.'), 'B14 error message printed once')
+
 
 if __name__ == '__main__':
     unittest.main()
