@@ -1,0 +1,41 @@
+testAskNumber (black_box_tests.TestBlackBox.testAskNumber) ... ok
+testAskYesNo (black_box_tests.TestBlackBox.testAskYesNo) ... ok
+testBookingSummary (black_box_tests.TestBlackBox.testBookingSummary) ... ok
+testCalculateEstimate (black_box_tests.TestBlackBox.testCalculateEstimate) ... ok
+testChooseFromMenu (black_box_tests.TestBlackBox.testChooseFromMenu) ... ok
+testDisplayVehicles (black_box_tests.TestBlackBox.testDisplayVehicles) ... ok
+testFindSuitableVehicles (black_box_tests.TestBlackBox.testFindSuitableVehicles) ... ok
+testGetBookingDetails (black_box_tests.TestBlackBox.testGetBookingDetails) ... ok
+testGetCustomerCategory (black_box_tests.TestBlackBox.testGetCustomerCategory) ... ok
+testGetDiscount (black_box_tests.TestBlackBox.testGetDiscount) ... ok
+testGetDuration (black_box_tests.TestBlackBox.testGetDuration) ... ok
+testGetJourneyType (black_box_tests.TestBlackBox.testGetJourneyType) ... ok
+testGetPassengerCount (black_box_tests.TestBlackBox.testGetPassengerCount) ... ok
+testGetRequirements (black_box_tests.TestBlackBox.testGetRequirements) ... ok
+testGetServiceFee (black_box_tests.TestBlackBox.testGetServiceFee) ... ok
+testGetVehicleChoice (black_box_tests.TestBlackBox.testGetVehicleChoice) ... ERROR
+testLoadVehicles (black_box_tests.TestBlackBox.testLoadVehicles) ... ok
+testMain (black_box_tests.TestBlackBox.testMain) ... ok
+testSaveSummary (black_box_tests.TestBlackBox.testSaveSummary) ... ok
+
+======================================================================
+ERROR: testGetVehicleChoice (black_box_tests.TestBlackBox.testGetVehicleChoice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/code/before_tmp/code/black_box_tests.py", line 292, in testGetVehicleChoice
+    actual, output = self.callWithInput(DesertRide.get_vehicle_choice, '1', [])
+                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/code/before_tmp/code/black_box_tests.py", line 47, in callWithInput
+    actual = function(*args)
+  File "/home/code/before_tmp/code/DesertRide.py", line 131, in get_vehicle_choice
+    choice = ask_number('Choose a vehicle (by number): ', 1,
+                        len(suitable_vehicles), 'Enter a valid number')
+  File "/home/code/before_tmp/code/DesertRide.py", line 51, in ask_number
+    value = int(input(prompt))
+                ~~~~~^^^^^^^^
+EOFError: EOF when reading a line
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.006s
+
+FAILED (errors=1)
