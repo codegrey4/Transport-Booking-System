@@ -24,7 +24,7 @@ Partitions:
 
 | Test ID | Test name | Technique | Input data | Reason for selection | Expected result | Assumptions |
 |---|---|---|---|---|---|---|
-| B04 | Valid menu number | EP | Test menu; keyboard input `"2"` | A number in range selects that option. | Returns `"Green"`. Console output shows the heading "Colours" and the three options numbered 1 to 3. | Keyboard input is simulated and console output is captured. |
+| B04 | Valid menu number | EP | Test menu; keyboard input `"2"` | A number in range selects that option. | Returns `"Green"`. Console output shows the heading "Colours" and the three options numbered 1 to 3. | Keyboard input is simulated and console output is captured. Each option is shown as its number, a dot and the option text, for example "1. Red". |
 | B05 | Number out of range | EP | Test menu; keyboard input `"4\n2"` | A number above the last option must be rejected and asked for again. | "Invalid choice." is printed once, then returns `"Green"`. | The second entry `"2"` lets the loop end. |
 | B06 | Not a number | EP | Test menu; keyboard input `"abc\n2"` | Text must be rejected and asked for again. | "Invalid choice." is printed once, then returns `"Green"`. | The second entry `"2"` lets the loop end. |
 
