@@ -128,6 +128,8 @@ def display_vehicles(suitable_vehicles):
 
 
 def get_vehicle_choice(suitable_vehicles):
+    if not suitable_vehicles:
+        return None
     choice = ask_number('Choose a vehicle (by number): ', 1,
                         len(suitable_vehicles), 'Enter a valid number')
     return suitable_vehicles[choice - 1]
