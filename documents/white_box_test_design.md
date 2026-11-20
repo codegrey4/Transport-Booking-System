@@ -18,7 +18,7 @@ Paths (the `for` loop and the four `if` statements):
 5. Fourth `if` true: luggage space is required and the vehicle has none, so `continue`.
 6. No `if` is true, so the vehicle is added to the result.
 
-Vehicle data used in every test: records from the five required vehicles D01 to D05 (parameter, the same data as `vehicles.csv`).
+Vehicle data used: records D01, D02 and D05 from the five required vehicles (parameter, the same data as `vehicles.csv`). Each test passes a list holding only the vehicle named in its row, so only one path runs at a time.
 
 | Test ID | Test name | Control structure | Path targeted | Input data | Expected result | Assumptions |
 |---|---|---|---|---|---|---|
