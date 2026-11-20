@@ -264,15 +264,14 @@ Partitions:
 
 ### Module 17: booking_summary
 
-| Item | Description |
-|---|---|
-| Module name | `booking_summary(vehicle_name, journey_type, duration, customer_category, is_weekend, total)` |
-| Purpose | Formats the booking details and total as text. |
-| Imports / inputs | vehicle_name (string), journey_type (string), duration (integer), customer_category (string), is_weekend (boolean), total (float). |
-| Exports / outputs | Summary text (string), with one item per line. |
-| Behavior | Builds a dashed line, a "Booking summary" heading and a second dashed line, then one line each for the vehicle, journey type, duration in hours, customer category, weekend Yes or No, and total fare with two decimal places. |
-| Dependencies | Values passed in by `main`. |
-| Exceptions / error handling | None needed, because the inputs are valid before this is called. |
+Partitions:
+1. Weekend booking (the weekend line shows Yes)
+2. Weekday booking (the weekend line shows No)
+
+| Test ID | Test name | Technique | Input data | Reason for selection | Expected result | Assumptions |
+|---|---|---|---|---|---|---|
+| B71 | Summary for a weekend booking | EP | `vehicle_name = "Desert SUV"`; `journey_type = "Airport Transfer"`; `duration = 2`; `customer_category = "Student"`; `is_weekend = True`; `total = 170.53` (parameters) | A weekend booking must show Yes on the weekend line. | Returns the text `"----------------------------\nBooking summary\n----------------------------\nVehicle: Desert SUV\nJourney Type: Airport Transfer\nDuration: 2 hours\nCustomer Category: Student\nWeekend Booking: Yes\nTotal fare: $170.53\n"` | The whole text is compared, including the dashed lines. |
+| B72 | Summary for a weekday booking | EP | `vehicle_name = "Creek Compact"`; `journey_type = "Business Travel"`; `duration = 3`; `customer_category = "Curtin Staff"`; `is_weekend = False`; `total = 142.5` (parameters) | A weekday booking must show No on the weekend line. A total with one decimal place must be shown with two. | Returns the text `"----------------------------\nBooking summary\n----------------------------\nVehicle: Creek Compact\nJourney Type: Business Travel\nDuration: 3 hours\nCustomer Category: Curtin Staff\nWeekend Booking: No\nTotal fare: $142.50\n"` | Same as B71. |
 
 ### Module 18: save_summary
 
