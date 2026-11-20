@@ -211,7 +211,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Purpose | Formats the booking details and total as text. |
 | Imports / inputs | vehicle_name (string), journey_type (string), duration (integer), customer_category (string), is_weekend (boolean), total (float). |
 | Exports / outputs | Summary text (string), with one item per line. |
-| Behavior | Builds a "Booking summary" heading and a dashed line, then one line each for the vehicle, journey type, duration in hours, customer category, weekend Yes or No, and total fare with two decimal places. |
+| Behavior | Builds a dashed line, a "Booking summary" heading and a dashed line, then one line each for the vehicle, journey type, duration in hours, customer category, weekend Yes or No, and total fare with two decimal places. |
 | Dependencies | Values passed in by `main`. |
 | Exceptions / error handling | None needed, because the inputs are valid before this is called. |
 

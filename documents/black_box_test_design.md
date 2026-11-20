@@ -264,14 +264,15 @@ Partitions:
 
 ### Module 17: booking_summary
 
-Partitions (answer shown on the weekend line):
-1. Weekend booking
-2. Not a weekend booking
-
-| Test ID | Test name | Technique | Input data | Reason for selection | Expected result | Assumptions |
-|---|---|---|---|---|---|---|
-| B71 | Summary for a weekend booking | EP | `vehicle_name = "Desert SUV"`; `journey_type = "Airport Transfer"`; `duration = 2`; `customer_category = "Student"`; `is_weekend = True`; `total = 170.53` | A weekend booking shows Yes, and the total is shown to two decimal places. | Returns `"Booking summary\n----------------------------\nVehicle: Desert SUV\nJourney Type: Airport Transfer\nDuration: 2 hours\nCustomer Category: Student\nWeekend Booking: Yes\nTotal fare: $170.53\n"` | The labels and the 28-character dashed line are exactly as shown in the expected text. |
-| B72 | Summary for a weekday booking | EP | `vehicle_name = "Creek Compact"`; `journey_type = "Business Travel"`; `duration = 3`; `customer_category = "Curtin Staff"`; `is_weekend = False`; `total = 142.5` | A weekday booking shows No, and a total with one decimal digit is shown as 142.50. | Returns `"Booking summary\n----------------------------\nVehicle: Creek Compact\nJourney Type: Business Travel\nDuration: 3 hours\nCustomer Category: Curtin Staff\nWeekend Booking: No\nTotal fare: $142.50\n"` | Same as B71. |
+| Item | Description |
+|---|---|
+| Module name | `booking_summary(vehicle_name, journey_type, duration, customer_category, is_weekend, total)` |
+| Purpose | Formats the booking details and total as text. |
+| Imports / inputs | vehicle_name (string), journey_type (string), duration (integer), customer_category (string), is_weekend (boolean), total (float). |
+| Exports / outputs | Summary text (string), with one item per line. |
+| Behavior | Builds a dashed line, a "Booking summary" heading and a second dashed line, then one line each for the vehicle, journey type, duration in hours, customer category, weekend Yes or No, and total fare with two decimal places. |
+| Dependencies | Values passed in by `main`. |
+| Exceptions / error handling | None needed, because the inputs are valid before this is called. |
 
 ### Module 18: save_summary
 
