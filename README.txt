@@ -15,9 +15,10 @@ nothing needs to be installed.
 
 ## HOW TO RUN
 
-Run every command from the code folder:
+Run every command from the code folder.
+From inside the repository folder (Farooqui_Khadija24386425_ISErepo), type:
 
-    cd Farooqui_Khadija24386425_ISErepo/code
+    cd code
 
 Run the program:
 
