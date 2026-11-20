@@ -1,10 +1,10 @@
-DesertRide Transport Booking System
+## DesertRide Transport Booking System
 ISAD1000 Introduction to Software Engineering, Trimester 3 2026
 Student Name: Khadija Farooqui 
 Student ID: 24386425
 
 
-ABOUT
+## ABOUT
 
 DesertRide is a Python 3 console program. It finds the vehicles that suit a
 journey, calculates a hire estimate and saves a booking summary.
@@ -13,7 +13,7 @@ Only the Python standard library is used (csv, os, io, sys, unittest), so
 nothing needs to be installed.
 
 
-HOW TO RUN
+## HOW TO RUN
 
 Run every command from the code folder:
 
@@ -40,7 +40,7 @@ Transfer, 7 passengers, 2 hours, Student, weekend):
     printf '1\n7\nyes\nno\nyes\n1\n2\n1\nyes\n' | python3 DesertRide.py
 
 
-FILES
+## FILES
 
 Farooqui_Khadija24386425_ISErepo/        the complete Git repository
   .git/                                  full commit history (hidden folder)
