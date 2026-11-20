@@ -201,6 +201,7 @@ def booking_summary(vehicle_name, journey_type, duration, customer_category, is_
         weekend = 'No'
 
     summary = (
+        f'----------------------------\n'
         f'Booking summary\n'
         f'----------------------------\n'
         f'Vehicle: {vehicle_name}\n'

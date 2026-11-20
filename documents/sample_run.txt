@@ -1,0 +1,37 @@
+
+Available Journey Types: 
+1. Airport Transfer
+2. City Tour
+3. Business Travel
+4. Community Transport
+Choose a journey type (1, 2, 3, 4): 
+Enter passenger count (1-12): 
+Do you need Air Conditioning (Yes/No): 
+Do you need Wheelchair Access (Yes/No): 
+Do you need Luggage Space (Yes/No): 
+Suitable vehicles:
+No. Vehicle               Capacity  Rate($)/hr
+---------------------------------------------
+1   Desert SUV            7            85.00
+2   Palm People Mover     8            95.00
+
+Choose a vehicle (by number): 
+Enter hire duration (1-8 hours): 
+Customer Categories:
+1. Student
+2. Community Organisation
+3. Curtin Staff
+4. Visitor or Commercial
+Choose a category (1, 2, 3, 4): 
+Is the booking for a weekend? (Yes/No): 
+----------------------------
+Booking summary
+----------------------------
+Vehicle: Desert SUV
+Journey Type: Airport Transfer
+Duration: 2 hours
+Customer Category: Student
+Weekend Booking: Yes
+Total fare: $170.53
+
+Booking summary saved to booking_summary.txt.
