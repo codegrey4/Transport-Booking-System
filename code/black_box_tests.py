@@ -417,7 +417,8 @@ class TestBlackBox(unittest.TestCase):
 
     def testBookingSummary(self):
         # B71 - Summary for a weekend booking
-        expected = ('Booking summary\n'
+        expected = ('----------------------------\n'
+                    'Booking summary\n'
                     '----------------------------\n'
                     'Vehicle: Desert SUV\n'
                     'Journey Type: Airport Transfer\n'
@@ -430,7 +431,8 @@ class TestBlackBox(unittest.TestCase):
         self.assertEqual(expected, actual, 'B71 summary text')
 
         # B72 - Summary for a weekday booking
-        expected = ('Booking summary\n'
+        expected = ('----------------------------\n'
+                    'Booking summary\n'
                     '----------------------------\n'
                     'Vehicle: Creek Compact\n'
                     'Journey Type: Business Travel\n'
@@ -472,7 +474,8 @@ class TestBlackBox(unittest.TestCase):
         # B76 - Complete booking
         if os.path.exists(self.bookingFile):
             os.remove(self.bookingFile)
-        expected = ('Booking summary\n'
+        expected = ('----------------------------\n'
+                    'Booking summary\n'
                     '----------------------------\n'
                     'Vehicle: Desert SUV\n'
                     'Journey Type: Airport Transfer\n'
