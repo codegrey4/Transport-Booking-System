@@ -7,6 +7,7 @@ import os
 
 
 def load_vehicles(filename):
+    '''Read vehicles.csv and return the vehicles as a list of records.'''
     vehicles = []
     try:
         with open(filename, 'r', newline='') as file:
@@ -17,9 +18,9 @@ def load_vehicles(filename):
                     'id': row[0],
                     'name': row[1],
                     'passenger_capacity': int(row[2]),
-                    'air_conditioned': row[3] == "true",
-                    'wheelchair_accessible': row[4] == "true",
-                    'luggage_space': row[5] == "true",
+                    'air_conditioned': row[3] == 'true',
+                    'wheelchair_accessible': row[4] == 'true',
+                    'luggage_space': row[5] == 'true',
                     'hourly_rate': float(row[6]),
                 })
     except OSError:
@@ -28,6 +29,7 @@ def load_vehicles(filename):
 
 
 def choose_from_menu(heading, options, prompt, error_msg):
+    '''Show a numbered menu and return the option the user chooses.'''
     print()
     print(heading)
     for number, option in enumerate(options, start=1):
@@ -45,6 +47,7 @@ def choose_from_menu(heading, options, prompt, error_msg):
 
 
 def ask_number(prompt, low, high, error_msg):
+    '''Ask for a whole number from low to high.'''
     print()
     while True:
         try:
@@ -58,6 +61,7 @@ def ask_number(prompt, low, high, error_msg):
 
 
 def ask_yes_no(question):
+    '''Ask a yes or no question and return True or False.'''
     print()
     while True:
         answer = input(question).strip().lower()
@@ -70,6 +74,7 @@ def ask_yes_no(question):
 
 
 def get_journey_type():
+    '''Ask the user to choose a journey type from a numbered menu.'''
     journey_types = ['Airport Transfer', 'City Tour', 'Business Travel',
                      'Community Transport']
     return choose_from_menu('Available Journey Types: ', journey_types,
@@ -78,11 +83,13 @@ def get_journey_type():
 
 
 def get_passenger_count():
+    '''Ask the user for the number of passengers (1 to 12).'''
     return ask_number('Enter passenger count (1-12): ', 1, 12,
                       'Enter a valid passenger count.')
 
 
 def get_requirements():
+    '''Collect the journey type, passenger count and the three requirements.'''
     journey = get_journey_type()
     passenger_count = get_passenger_count()
     air_conditioning = ask_yes_no('Do you need Air Conditioning (Yes/No): ')
@@ -94,6 +101,7 @@ def get_requirements():
 
 def find_suitable_vehicles(vehicles, passenger_count, air_conditioning_required,
                            wheelchair_access_required, luggage_space_required):
+    '''Return the vehicles that meet every requirement the user needs.'''
     suitable_vehicles = []
 
     for vehicle in vehicles:
@@ -111,6 +119,7 @@ def find_suitable_vehicles(vehicles, passenger_count, air_conditioning_required,
 
 
 def display_vehicles(suitable_vehicles):
+    '''Print the suitable vehicles, or a message if there are none.'''
     if suitable_vehicles:
         print('\nSuitable vehicles:')
         print(f"{'No.':<4}{'Vehicle':<22}{'Capacity':<10}{'Rate($)/hr':>8}")
@@ -128,6 +137,7 @@ def display_vehicles(suitable_vehicles):
 
 
 def get_vehicle_choice(suitable_vehicles):
+    '''Ask the user to choose a vehicle by number, or return None for an empty list.'''
     if not suitable_vehicles:
         return None
     choice = ask_number('Choose a vehicle (by number): ', 1,
@@ -136,11 +146,13 @@ def get_vehicle_choice(suitable_vehicles):
 
 
 def get_duration():
+    '''Ask the user for the hire duration in hours (1 to 8).'''
     return ask_number('Enter hire duration (1-8 hours): ', 1, 8,
                       'Enter a valid duration.')
 
 
 def get_customer_category():
+    '''Ask the user to choose a customer category from a numbered menu.'''
     categories = ['Student', 'Community Organisation', 'Curtin Staff', 'Visitor or Commercial']
     return choose_from_menu('Customer Categories:', categories,
                             'Choose a category (1, 2, 3, 4): ',
@@ -148,18 +160,21 @@ def get_customer_category():
 
 
 def get_service_fee(journey_type):
+    '''Return the fixed service fee for a journey type.'''
     fees = {'Airport Transfer': 25.00, 'City Tour': 40.00,
             'Business Travel': 15.00, 'Community Transport': 30.00}
     return fees.get(journey_type)
 
 
 def get_discount(customer_category):
+    '''Return the discount percentage for a customer category.'''
     discounts = {'Student': 20.5, 'Community Organisation': 10.5,
                  'Curtin Staff': 5.0, 'Visitor or Commercial': 0.0}
     return discounts.get(customer_category)
 
 
 def get_booking_details():
+    '''Collect the hire duration, customer category and weekend answer.'''
     duration = get_duration()
     category = get_customer_category()
     is_weekend = ask_yes_no('Is the booking for a weekend? (Yes/No): ')
@@ -167,6 +182,7 @@ def get_booking_details():
 
 
 def calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_weekend):
+    '''Calculate the total cost, applying the discount before the weekend surcharge.'''
     base = hourly_rate * duration
     subtotal = base + service_fee
     discount = subtotal * (discount_percent / 100)
@@ -178,6 +194,7 @@ def calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_
 
 
 def booking_summary(vehicle_name, journey_type, duration, customer_category, is_weekend, total):
+    '''Format the booking details and total as text.'''
     if is_weekend:
         weekend = 'Yes'
     else:
@@ -197,6 +214,7 @@ def booking_summary(vehicle_name, journey_type, duration, customer_category, is_
 
 
 def save_summary(summary, filename):
+    '''Write the booking summary to a text file and return True if it worked.'''
     try:
         with open(filename, 'w') as file:
             file.write(summary)
@@ -206,8 +224,9 @@ def save_summary(summary, filename):
 
 
 def main():
+    '''Run the whole booking from loading the vehicles to saving the summary.'''
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    vehicles = load_vehicles(os.path.join(base_dir, "vehicles.csv"))
+    vehicles = load_vehicles(os.path.join(base_dir, 'vehicles.csv'))
     if not vehicles:
         print('Vehicle data could not be loaded.')
         return
@@ -243,5 +262,5 @@ def main():
         print('Could not save the booking summary.')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
