@@ -1,0 +1,26 @@
+# REPORT
+
+## Traceability matrix
+
+| | | Design of Test Cases | | | | | Implementation and execution | | |
+|---|---|---|---|---|---|---|---|---|---|
+| **Module name** | **Test IDs** | **BB (EP)** | **BB (BVA)** | **WB** | **Data type(s)** | **Form of input / output** | **EP** | **BVA** | **White-box** |
+| `load_vehicles` | B01–B03 | Done | Not applicable | Not done | String, integer, float, Boolean, list | Input: parameter, file input. Output: return value | Done | Not applicable | Not done |
+| `choose_from_menu` | B04–B06 | Done | Not applicable | Not done | String, list | Input: parameter, keyboard. Output: return value, console | Done | Not applicable | Not done |
+| `ask_number` | B07–B10, W07–W09 | Done | Not done | Done | Integer, string | Input: parameter, keyboard. Output: return value, console | Done | Not done | Done |
+| `ask_yes_no` | B11–B14 | Done | Not applicable | Not done | String, Boolean | Input: parameter, keyboard. Output: return value, console | Done | Not applicable | Not done |
+| `get_journey_type` | B15–B19 | Done | Not applicable | Not done | String | Input: keyboard. Output: return value, console | Done | Not applicable | Not done |
+| `get_passenger_count` | B20–B27 | Done | Done | Not done | Integer | Input: keyboard. Output: return value, console | Done | Done | Not done |
+| `get_requirements` | B28–B30 | Done | Not applicable | Not done | List, string, integer, Boolean | Input: keyboard. Output: return value | Done | Not applicable | Not done |
+| `find_suitable_vehicles` | B31–B35, W01–W06 | Done | Not done | Done | List, integer, Boolean | Input: parameter. Output: return value | Done | Not done | Done |
+| `display_vehicles` | B36–B37 | Done | Not applicable | Not done | List, string | Input: parameter. Output: console | Done | Not applicable | Not done |
+| `get_vehicle_choice` | B38–B41 | Done | Not done | Not done | List, integer | Input: parameter, keyboard. Output: return value, console | Done | Not done | Not done |
+| `get_duration` | B42–B49 | Done | Done | Not done | Integer | Input: keyboard. Output: return value, console | Done | Done | Not done |
+| `get_customer_category` | B50–B54 | Done | Not applicable | Not done | String | Input: keyboard. Output: return value, console | Done | Not applicable | Not done |
+| `get_service_fee` | B55–B59 | Done | Not applicable | Not done | String, float | Input: parameter. Output: return value | Done | Not applicable | Not done |
+| `get_discount` | B60–B64 | Done | Not applicable | Not done | String, float | Input: parameter. Output: return value | Done | Not applicable | Not done |
+| `get_booking_details` | B65–B66 | Done | Not applicable | Not done | Tuple, integer, string, Boolean | Input: keyboard. Output: return value | Done | Not applicable | Not done |
+| `calculate_estimate` | B67–B70 | Done | Not applicable | Not done | Float, integer, Boolean | Input: parameter. Output: return value | Done | Not applicable | Not done |
+| `booking_summary` | B71–B72 | Done | Not applicable | Not done | String, integer, float, Boolean | Input: parameter. Output: return value | Done | Not applicable | Not done |
+| `save_summary` | B73–B75 | Done | Not applicable | Not done | String, Boolean | Input: parameter. Output: file output, return value | Done | Not applicable | Not done |
+| `main` | B76–B77 | Done | Not applicable | Not done | String, integer, float, Boolean, list | Input: keyboard, file input. Output: console, file output | Done | Not applicable | Not done |
