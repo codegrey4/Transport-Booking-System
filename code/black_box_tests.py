@@ -13,6 +13,7 @@ class TestBlackBox(unittest.TestCase):
         self.bookingFile = os.path.join(BASE_DIR, 'booking_summary.txt')
         self.realStdin = sys.stdin
         self.realStdout = sys.stdout
+
         # The five required vehicles (the same data as vehicles.csv)
         self.vehicles = [
             {'id': 'D01', 'name': 'Creek Compact', 'passenger_capacity': 4,
@@ -29,7 +30,7 @@ class TestBlackBox(unittest.TestCase):
              'luggage_space': True, 'hourly_rate': 95.0},
             {'id': 'D05', 'name': 'Community Shuttle', 'passenger_capacity': 12,
              'air_conditioned': False, 'wheelchair_accessible': True,
-             'luggage_space': False, 'hourly_rate': 110.0},
+             'luggage_space': False, 'hourly_rate': 110.0}
         ]
 
     def tearDown(self):
