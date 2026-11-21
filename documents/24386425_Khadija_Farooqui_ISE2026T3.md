@@ -2,6 +2,8 @@
 
 **Unit:** ISAD1000, Introduction to Software Engineering, Trimester 3 2026 
 
+**Assessment:** Introduction to Software Engineering Assignment
+
 **Student name:** Khadija Farooqui
 
 **Student ID:** 24386425
@@ -14,7 +16,7 @@
 
 This report documents my work on the DesertRide Transport Booking System, a Python 3 console program that finds the vehicles suited to a journey, calculates a hire estimate and saves a booking summary. It reads the vehicle data from `vehicles.csv` and uses only the Python standard library.
 
-I divided the program into 19 modules, each with one clear responsibility, and described each one by its inputs, outputs, behaviour and error handling. I then reviewed every module against a modularity checklist. The review found repeated menu code and repeated number-entry code, which I replaced with two shared modules, `choose_from_menu` and `ask_number`.
+I first divided the program into 17 modules, each with one clear responsibility, and described each one by its inputs, outputs, behaviour and error handling. I then reviewed every module against a modularity checklist. The review found repeated menu code and repeated number-entry code, which I replaced with two shared modules, `choose_from_menu` and `ask_number`. This gave the final program 19 modules.
 
 I designed 77 black-box tests (B01 to B77) using equivalence partitioning for every testable module and boundary value analysis for passenger count and hire duration. I designed 9 white-box tests (W01 to W09) for `find_suitable_vehicles` and `ask_number`, based on their loops, `if` statements and `try/except` logic. Running the black-box tests exposed one failure, in `get_vehicle_choice` when the vehicle list is empty. I fixed it and ran the tests again, and all tests now pass.
 
@@ -300,7 +302,8 @@ The sample run below repeats the booking in `documents/sample_run.txt` (Desert S
 printf '1\n7\nyes\nno\nyes\n1\n2\n1\nyes\n' | python3 DesertRide.py
 ```
 
-![Sample run of DesertRide.py](images/sample_run.png)
+![Sample run of DesertRide.p](images/sample_run1.png)
+![Sample run of DesertRide.p](images/sample_run2.png)
 
 *Figure 1: Sample run for a weekend Airport Transfer booking. The total of $170.53 is shown and the summary is saved to `booking_summary.txt`.*
 
