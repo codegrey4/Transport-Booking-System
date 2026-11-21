@@ -285,6 +285,204 @@ Each stage is made of small modules so that each one can be tested on its own. T
 
 ## Production code implementation, review and refactoring
 
+### Running the production code
+
+The program is run from the `code` folder with Python 3. It needs no packages beyond the Python standard library.
+
+```
+cd code
+python3 DesertRide.py
+```
+
+The sample run below repeats the booking in `documents/sample_run.txt` (Desert SUV, Airport Transfer, 7 passengers, 2 hours, Student, weekend) by feeding the keyboard answers in from `printf`:
+
+```
+printf '1\n7\nyes\nno\nyes\n1\n2\n1\nyes\n' | python3 DesertRide.py
+```
+
+![Sample run of DesertRide.py](images/sample_run.png)
+
+*Figure 1: Sample run for a weekend Airport Transfer booking. The total of $170.53 is shown and the summary is saved to `booking_summary.txt`.*
+
+### Modularity review checklist
+
+Each module was reviewed with the following nine questions.
+
+| Item | Checklist question | Related to |
+|---|---|---|
+| C1 | Does the module avoid global variables, using only parameters, local variables and return values? | Coupling |
+| C2 | Does the module take no more than about six parameters? | Coupling |
+| C3 | Is the module free of control flags, meaning parameters that switch it between different operations? | Coupling, cohesion |
+| C4 | Does the module do one clear task? | Cohesion |
+| C5 | Does the module avoid doing several unrelated tasks one after another? | Cohesion |
+| C6 | Does the module work on one related set of data, not different data for different tasks? | Cohesion |
+| C7 | Is the module's logic free of duplication with other modules? | Redundancy |
+| C8 | Does the module hide its internal details (such as tables), so callers need to know only its interface? | Information hiding |
+| C9 | Does the module's name match what it does? | Cohesion |
+
+### Review results before refactoring
+
+| Module | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 `load_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 2 `get_journey_type` | Yes | Yes | Yes | Yes | Yes | Yes | **No** | Yes | Yes |
+| 3 `get_passenger_count` | Yes | Yes | Yes | Yes | Yes | Yes | **No** | Yes | Yes |
+| 4 `ask_yes_no` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 5 `get_requirements` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6 `find_suitable_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 7 `display_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 8 `get_vehicle_choice` | Yes | Yes | Yes | Yes | Yes | Yes | **No** | Yes | Yes |
+| 9 `get_duration` | Yes | Yes | Yes | Yes | Yes | Yes | **No** | Yes | Yes |
+| 10 `get_customer_category` | Yes | Yes | Yes | Yes | Yes | Yes | **No** | Yes | Yes |
+| 11 `get_service_fee` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 12 `get_discount` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 13 `get_booking_details` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 14 `calculate_estimate` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 15 `booking_summary` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 16 `save_summary` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 17 `main` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+
+### Issues found
+
+| Item | Checklist question | Modules | Description of the issue |
+|---|---|---|---|
+| 1 | C7 | `get_journey_type`, `get_customer_category` | Both modules do the same thing. Each prints a numbered menu, loops until the user enters 1 to 4 and returns the chosen name. Only the list of options and the prompt text differ. |
+| 2 | C7 | `get_passenger_count`, `get_duration`, `get_vehicle_choice` | All three repeat the same loop. Each converts the input with `int()`, checks it is within a range, prints an error message and asks again if it is not. Only the prompt, the range and the message differ. |
+
+### Refactoring
+
+#### Issue 1: Duplicated menu code
+
+The shared menu code was moved into one new module, `choose_from_menu(heading, options, prompt, error_msg)`. It prints the heading and the numbered options, asks for a number and asks again until the entry is one of the numbers shown. `get_journey_type` and `get_customer_category` now only hold their own list of options and call it.
+
+The menu logic now exists in one place, so a change to how a menu works is made once and not twice. The two original modules each do one job, which is to supply their own options. A new menu in the future could reuse `choose_from_menu` without copying code.
+
+#### Issue 2: Duplicated number-entry loop
+
+The shared loop was moved into one new module, `ask_number(prompt, low, high, error_msg)`. It asks for a whole number, converts it with `int()`, and asks again until the number is from `low` to `high`. `get_passenger_count`, `get_duration` and `get_vehicle_choice` now call it with their own prompt, range and error message. `get_vehicle_choice` still returns the chosen vehicle record, taken from the list using the number returned.
+
+The conversion, range check and repeat logic exists once, so a fix to it is made in one place. The three callers are now short and easy to read.
+
+#### Effect on the program
+
+The program was run again after each change, with valid and invalid entries. The calling modules take the same arguments and return the same values as before, so `main` did not need to change.
+
+Five modules now depend on two helpers, which slightly increases coupling. This is acceptable because the repeated code did the same task each time. The program now has 19 modules.
+
+### Review results after refactoring
+
+| Module | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 `load_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 2 `choose_from_menu` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 3 `ask_number` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 4 `ask_yes_no` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 5 `get_journey_type` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 6 `get_passenger_count` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 7 `get_requirements` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 8 `find_suitable_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 9 `display_vehicles` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 10 `get_vehicle_choice` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 11 `get_duration` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 12 `get_customer_category` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 13 `get_service_fee` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 14 `get_discount` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 15 `get_booking_details` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 16 `calculate_estimate` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 17 `booking_summary` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 18 `save_summary` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| 19 `main` | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+
+All 19 modules now answer Yes to every question on the checklist.
+
+### Revised module descriptions
+
+Seven descriptions changed because of the refactoring: the two new modules and the five modules that now call them. The other 12 modules are unchanged from the original descriptions, apart from their numbers in the list above.
+
+#### Module 2: choose_from_menu (new)
+
+| Item | Description |
+|---|---|
+| Module name | `choose_from_menu(heading, options, prompt, error_msg)` |
+| Purpose | Shows a numbered menu and asks the user to choose one option. |
+| Imports / inputs | heading (string), options (list of strings), prompt (string), error_msg (string). Keyboard input (the menu number). |
+| Exports / outputs | The chosen option (string). Prints the heading, the numbered options and any error message to the console. |
+| Behavior | Prints the heading and the options numbered from 1, then asks for a number. Accepts only the text of a number from 1 to the number of options. Returns the matching option. |
+| Dependencies | None. Uses the `input()` function. |
+| Exceptions / error handling | Any other entry prints the error message and asks again. The program does not crash. |
+
+#### Module 3: ask_number (new)
+
+| Item | Description |
+|---|---|
+| Module name | `ask_number(prompt, low, high, error_msg)` |
+| Purpose | Asks the user for a whole number within a range. |
+| Imports / inputs | prompt (string), low (integer), high (integer), error_msg (string). Keyboard input (typed text). |
+| Exports / outputs | The number entered (integer from low to high). Prints any error message to the console. |
+| Behavior | Asks for a number and converts it with `int()`. Returns it if it is from low to high inclusive. |
+| Dependencies | None. Uses the `input()` function. |
+| Exceptions / error handling | Text that is not a whole number (ValueError), or a number outside the range, prints the error message and asks again. The program does not crash. |
+
+#### Module 5: get_journey_type (revised)
+
+| Item | Description |
+|---|---|
+| Module name | `get_journey_type()` |
+| Purpose | Asks the user to choose a journey type from a numbered menu. |
+| Imports / inputs | Keyboard input (the menu number), through `choose_from_menu`. |
+| Exports / outputs | Journey type name (string). Prints the menu and any error message to the console. |
+| Behavior | Holds the four journey types (Airport Transfer, City Tour, Business Travel, Community Transport) and calls `choose_from_menu` to show them numbered 1 to 4 and ask for a number. Returns the matching journey type name. |
+| Dependencies | `choose_from_menu`. |
+| Exceptions / error handling | Any other entry prints "Enter a valid journey type." and asks again, handled by `choose_from_menu`. The program does not crash. Validation is done through `choose_from_menu`, so no separate validation module is needed. |
+
+#### Module 6: get_passenger_count (revised)
+
+| Item | Description |
+|---|---|
+| Module name | `get_passenger_count()` |
+| Purpose | Asks the user for the number of passengers. |
+| Imports / inputs | Keyboard input (typed text), through `ask_number`. |
+| Exports / outputs | Passenger count (integer from 1 to 12). Prints any error message to the console. |
+| Behavior | Calls `ask_number` with the range 1 to 12 and returns the number it gives back. |
+| Dependencies | `ask_number`. |
+| Exceptions / error handling | Text that is not a whole number (ValueError) or a number outside 1 to 12 prints "Enter a valid passenger count." and asks again, handled by `ask_number`. The program does not crash. |
+
+#### Module 10: get_vehicle_choice (revised)
+
+| Item | Description |
+|---|---|
+| Module name | `get_vehicle_choice(suitable_vehicles)` |
+| Purpose | Asks the user to choose one suitable vehicle by its number. |
+| Imports / inputs | suitable_vehicles (list). Keyboard input (the chosen number), through `ask_number`. |
+| Exports / outputs | The chosen vehicle record. |
+| Behavior | Calls `ask_number` with the range 1 to the length of the list and returns the vehicle at that number. |
+| Dependencies | `ask_number`. The list from `find_suitable_vehicles`. Requires a list that is not empty. `main` checks this before calling. |
+| Exceptions / error handling | Text that is not a whole number (ValueError), or a number out of range, prints "Enter a valid number" and asks again, handled by `ask_number`. The program does not crash. |
+
+#### Module 11: get_duration (revised)
+
+| Item | Description |
+|---|---|
+| Module name | `get_duration()` |
+| Purpose | Asks the user for the hire duration in hours. |
+| Imports / inputs | Keyboard input (typed text), through `ask_number`. |
+| Exports / outputs | Duration (integer from 1 to 8). Prints any error message to the console. |
+| Behavior | Calls `ask_number` with the range 1 to 8 and returns the number it gives back. |
+| Dependencies | `ask_number`. |
+| Exceptions / error handling | Text that is not a whole number (ValueError) or a number outside 1 to 8 prints "Enter a valid duration." and asks again, handled by `ask_number`. The program does not crash. |
+
+#### Module 12: get_customer_category (revised)
+
+| Item | Description |
+|---|---|
+| Module name | `get_customer_category()` |
+| Purpose | Asks the user to choose a customer category from a numbered menu. |
+| Imports / inputs | Keyboard input (the menu number), through `choose_from_menu`. |
+| Exports / outputs | Customer category name (string). Prints the menu and any error message to the console. |
+| Behavior | Holds the four customer categories (Student, Community Organisation, Curtin Staff, Visitor or Commercial) and calls `choose_from_menu` to show them numbered 1 to 4 and ask for a number. Returns the matching category name. |
+| Dependencies | `choose_from_menu`. |
+| Exceptions / error handling | Any other entry prints "Enter a valid category." and asks again, handled by `choose_from_menu`. The program does not crash. |
+
 ## Black-box test design
 
 ## White-box test design
