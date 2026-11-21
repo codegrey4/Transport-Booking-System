@@ -1103,3 +1103,36 @@ The repository holds 84 commits, 12 of them merge commits, across 10 branches. T
 Code changes were made on branches and documents on `master`, so each stage can be seen on its own in the log.
 
 ## Discussion
+
+### Achievements
+
+The DesertRide booking system works from start to finish. It loads the vehicles from `vehicles.csv`, filters them by journey type, passenger count and requirements, calculates the fare with the service fee, customer discount and weekend surcharge, and saves the booking summary to a file. The final program has 19 modules, each with one clear job. The test suite has 77 black-box tests (B01–B77) covering every module with equivalence partitioning, and 9 white-box tests (W01–W09) covering the loop, `if` and `try/except` structures of two modules. After the one fix described below, all of them pass. The Git history shows the whole process: 84 commits, 10 branches and 12 merges, with code on branches and documents on `master`.
+
+### Challenges
+
+The first challenge was repeated code. The modularity review found the same menu loop in `get_journey_type` and `get_customer_category`, and the same number-checking loop in `get_passenger_count`, `get_duration` and `get_vehicle_choice`. I extracted `choose_from_menu` and `ask_number`, which raised the program from 17 to 19 modules. After that, a change to how a menu or a number is validated has to be made in only one place, and the old behaviour was kept.
+
+The second challenge was a bug that only the black-box tests found. When `get_vehicle_choice` was given an empty vehicle list, it still asked the user to choose, so test B41 failed with an `EOFError`. In real use the user would have been stuck on a choice with no options. I fixed it on the `fix/get-vehicle-choice` branch so the function returns `None` for an empty list, updated the Module 10 description, and kept the results from before and after the fix. This showed me that I had not thought about the "no suitable vehicle" case when I wrote the original design, and that writing tests from the module descriptions makes this kind of gap visible.
+
+The third challenge was keeping the documents and the code consistent. Whenever the code changed, for example the booking summary format, the module design and the test design had to change with it. Two expected-output examples in the test design were wrong until I rechecked them against the real output.
+
+### Limitations
+
+- Boundary value analysis was applied to only two modules, `get_passenger_count` (1–12) and `get_duration` (1–8), because they are the only ones with numeric ranges. Other modules rely on equivalence partitioning alone.
+- White-box testing covers only `find_suitable_vehicles` and `ask_number`. The other 17 modules were tested only from the outside.
+- `load_vehicles` handles only errors from opening the file (`OSError`). A file with a damaged row or unreadable text is not handled.
+- The program is text-only, and the vehicle list and the discount and fee tables are fixed.
+
+### What I would do differently
+
+- **Branches for small fixes.** The change `516a992 Added $ symbol for rate` went straight to `master` while `test/black-box` was open, and its message is in the past tense, while my plan says imperative. A small change like this should have its own `fix/` branch like the others, so that `master` only ever receives merges for code.
+- **Write the tests earlier.** I wrote the tests after most of the code was finished, so the B41 bug was found late. Writing the tests for each module on its branch, right after the code, would have shown it sooner.
+- **Plan the modularity checks before coding.** Both extracted modules came from repetition I could have seen while writing the second copy.
+
+### Future improvements
+
+- Add a fee breakdown to the booking summary instead of showing only the total. The customer would see the base fare, service fee, discount and weekend surcharge, so they can understand how the price was calculated. This is more transparent and fair to the customer.
+- Extend the white-box tests to modules with more decisions, such as `calculate_estimate`, and check by hand that every branch is covered.
+- Make `load_vehicles` report a damaged `vehicles.csv` with a clear message instead of failing.
+- Add a test for the "no suitable vehicle" path through `main`, not only through `get_vehicle_choice`.
+- Store the fees and discounts in a data file, like the vehicles, so they can change without editing the code.
