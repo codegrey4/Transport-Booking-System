@@ -853,17 +853,9 @@ python3 -m unittest -v white_box_tests
 
 The black-box tests call each module directly. Keyboard input is simulated with `io.StringIO` and console output is captured, so no typing is needed. The tests remove `booking_summary.txt` and any temporary files they create.
 
-![Black-box test run](images/black_box_run.png)
-
-*Figure 2: Black-box test run after the fix. All 19 test methods (B01 to B77) pass.*
-
-![White-box test run](images/white_box_run.png)
-
-*Figure 3: White-box test run. Both test methods (W01 to W09) pass.*
-
 ### Test designs, implemented tests and outcomes
 
-Each test method in the test files covers the tests for one module. The first run was made before the fix described below. The final run is the one shown in Figures 2 and 3. The saved output of each run is in the `documents` folder.
+Each test method in the test files covers the tests for one module. The first run was made before the fix described below and is shown in Figure 2. The final run is shown in Figures 3 and 4. The saved output of each run is in the `documents` folder.
 
 #### Black-box tests (`black_box_tests.py`)
 
@@ -898,7 +890,15 @@ Each test method in the test files covers the tests for one module. The first ru
 
 In every test the actual outcome matched the expected result in the test design, except B41 in the first run.
 
-### Failure found and fix
+### First run and fix
+
+The first black-box run found one failure, in `testGetVehicleChoice`.
+
+![Black-box test run before the fix, part 1](images/black_box_run_before1.png)
+
+![Black-box test run before the fix, part 2](images/black_box_run_before2.png)
+
+*Figure 2: First black-box run, before the fix, shown in two parts. `testGetVehicleChoice` stops with an `EOFError` at B41.*
 
 | Item | Description |
 |---|---|
@@ -906,13 +906,6 @@ In every test the actual outcome matched the expected result in the test design,
 | Problem | The module still asked for a number even though there was no vehicle to choose. With an empty list the valid range is empty, so no entry could be accepted. In the test the input ran out and raised `EOFError`. In the program the user would have been asked again and again with no way to continue. |
 | Action | I added a check at the start of `get_vehicle_choice`. If the list is empty, it returns `None` without asking for a number. `main` already stops when no vehicle is suitable, so the normal run is not affected. |
 | Result | B41 passes, and all 19 black-box test methods and both white-box test methods pass. |
-
-The first run stopped with this error:
-
-![Black-box test run before the fix, part 1](images/black_box_run_before1.png)
-![Black-box test run before the fix, part 2](images/black_box_run_before2.png)
-
-*Figure 4: First black-box run, before the fix. `testGetVehicleChoice` stops with an `EOFError` at B41.*
 
 The description of `get_vehicle_choice` was updated after the fix:
 
@@ -925,6 +918,18 @@ The description of `get_vehicle_choice` was updated after the fix:
 | Behavior | If the list is empty, returns None without asking. Otherwise calls `ask_number` with the range 1 to the length of the list and returns the vehicle at that number. |
 | Dependencies | `ask_number`. The list from `find_suitable_vehicles`. |
 | Exceptions / error handling | An empty list returns None, so the program never waits for a number that cannot be valid. Text that is not a whole number (ValueError), or a number out of range, prints "Enter a valid number" and asks again, handled by `ask_number`. The program does not crash. |
+
+### Final runs
+
+After the fix, both test files were run again from the `code` folder.
+
+![Black-box test run](images/black_box_run.png)
+
+*Figure 3: Black-box test run after the fix. All 19 test methods (B01 to B77) pass.*
+
+![White-box test run](images/white_box_run.png)
+
+*Figure 4: White-box test run. Both test methods (W01 to W09) pass.*
 
 ## Traceability matrix
 
