@@ -196,7 +196,7 @@ Each stage is made of small modules so that each one can be tested on its own. T
 | Item | Description |
 |---|---|
 | Module name | `calculate_estimate(hourly_rate, duration, service_fee, discount_percent, is_weekend)` |
-| Purpose | Calculates the total booking cost using the steps in the spec, in order. |
+| Purpose | Calculates the total booking cost, applying each step in the required order. |
 | Imports / inputs | hourly_rate (float), duration (integer), service_fee (float), discount_percent (float), is_weekend (boolean). |
 | Exports / outputs | Total cost in dollars (float), rounded to two decimal places. |
 | Behavior | Multiplies the hourly rate by the duration, adds the service fee, reduces that subtotal by the discount percentage, then adds a 10 percent surcharge if the booking is on a weekend. Only the final total is rounded, to two decimal places. |
