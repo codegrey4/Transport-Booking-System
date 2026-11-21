@@ -903,7 +903,7 @@ The first black-box run found one failure, in `testGetVehicleChoice`.
 | Item | Description |
 |---|---|
 | Failing test | B41: `get_vehicle_choice` called with an empty list and keyboard input `"1"`. |
-| Problem | The module still asked for a number even though there was no vehicle to choose. With an empty list the valid range is empty, so no entry could be accepted. In the test the input ran out and raised `EOFError`. In the program the user would have been asked again and again with no way to continue. |
+| Problem | The module still asked for a number even though there was no vehicle to choose. With an empty list the valid range is empty, so no entry could be accepted. In the test the input ran out and raised `EOFError`. In the program, `main` stops before calling this module when no vehicle is suitable, so the user would not have met this, but the module would have asked again and again if it were ever called with an empty list. |
 | Action | I added a check at the start of `get_vehicle_choice`. If the list is empty, it returns `None` without asking for a number. `main` already stops when no vehicle is suitable, so the normal run is not affected. |
 | Result | B41 passes, and all 19 black-box test methods and both white-box test methods pass. |
 
@@ -1112,7 +1112,7 @@ The DesertRide booking system works from start to finish. It loads the vehicles 
 
 The first challenge was repeated code. The modularity review found the same menu loop in `get_journey_type` and `get_customer_category`, and the same number-checking loop in `get_passenger_count`, `get_duration` and `get_vehicle_choice`. I extracted `choose_from_menu` and `ask_number`, which raised the program from 17 to 19 modules. After that, a change to how a menu or a number is validated has to be made in only one place, and the old behaviour was kept.
 
-The second challenge was a bug that only the black-box tests found. When `get_vehicle_choice` was given an empty vehicle list, it still asked the user to choose, so test B41 failed with an `EOFError`. In real use the user would have been stuck on a choice with no options. I fixed it on the `fix/get-vehicle-choice` branch so the function returns `None` for an empty list, updated the Module 10 description, and kept the results from before and after the fix. This showed me that I had not thought about the "no suitable vehicle" case when I wrote the original design, and that writing tests from the module descriptions makes this kind of gap visible.
+The second challenge was a bug that only the black-box tests found. When `get_vehicle_choice` was given an empty vehicle list, it still asked the user to choose, so test B41 failed with an `EOFError`. `main` stops before calling it when no vehicle is suitable, so the user never met the problem, but my design relied on `main` to guard the call instead of making the module safe on its own. I fixed it on the `fix/get-vehicle-choice` branch so the function returns `None` for an empty list, updated the Module 10 description, and kept the results from before and after the fix. This showed me that a module should not depend on its caller's checks, and that testing each module on its own makes this kind of gap visible.
 
 The third challenge was keeping the documents and the code consistent. Whenever the code changed, for example the booking summary format, the module design and the test design had to change with it. Two expected-output examples in the test design were wrong until I rechecked them against the real output.
 
