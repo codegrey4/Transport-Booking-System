@@ -958,4 +958,148 @@ After the fix, both test files were run again from the `code` folder.
 
 ## Version control
 
+### Branch plan
+
+The `master` branch always holds a working version of the program. Each feature, fix, refactoring and testing stage is developed on its own branch and merged into `master` with `git merge --no-ff`, so every branch shows up as a merge commit in the log. Documents (plans, design notes and the report) are committed directly to `master`, because they do not affect the running code. Commit messages use the imperative tone, and each commit holds one logical change.
+
+| Branch | Purpose | Merged into master when |
+|---|---|---|
+| `feature/find-vehicles` | Load `vehicles.csv` and find the vehicles that suit the user's journey requirements | The program runs without errors in Linux and returns the correct vehicles for sample inputs |
+| `feature/calculate-estimate` | Calculate the booking estimate for a selected vehicle | The estimate matches hand-calculated totals for sample bookings, including discounts and the weekend surcharge |
+| `main-func` | Add `main()` so the program runs the whole booking from start to finish | The program runs end to end in Linux, from the first prompt to the saved booking summary |
+| `refactor/modularity` | Fix issues found in the modularity review | All functionality still works as before the refactoring |
+| `test/black-box` | Design and implement the black-box tests (equivalence partitioning and boundary value analysis) | All tests have been run and their results recorded |
+| `test/white-box` | Design and implement the white-box tests for at least two modules covering two control-structure types | All tests have been run and their results recorded |
+| `fix/<short-description>` | One short-lived branch per bug, created when the bug is found | The bug is fixed and checked again by running the program, and a test that covers it passes once the tests exist |
+| `refactor/<short-description>` | One short-lived branch per small code cleanup that does not change behaviour | The program behaves exactly as before: it runs in Linux and the affected tests or sample runs give the same results |
+
+### Log evidence
+
+The full history of the repository is shown below, with `git --no-pager log --graph --oneline --all --decorate`. Each branch appears as a line that splits from `master` and returns through a merge commit.
+
+```
+* 3d36be0 (HEAD -> master) Reorder test execution section in report
+* 2936586 Add test implementation and execution in report with screenshots
+* 86c3a6f Add screenshots for black-box and white-box test runs
+* cab1b9e Add white-box test design to report
+* af7e673 Add black-box test design to report
+* 4ceff34 Add sample run screenshots in report
+* 82628fe Add sample run screenshots
+* 78f230f Add implementation, review and refactoring section to report
+* 48c8111 Add original module descriptions to report
+* 6be4503 Add introduction to report
+* bb4dfe8 Add cover page and section headings to report
+* 5e17c12 Add Traceability Matrix to Report
+* 9986bfe Fix cd command in README to start from the repository folder
+* a2eddae Add missing B71 and B72 tests to black-box design for booking_summary
+* d47712f Update booking summary format in module design and test design
+*   0e16c33 Merge feature/calculate-estimate
+|\  
+| * 55de31a (feature/calculate-estimate) Add top dashed line to booking summary
+|/  
+* c5c685d Clean up README
+* 9dc0fc5 Rename modularity checklist to modularity review
+* aa6f837 Add sample program output
+*   365cb80 Merge refactor/docstrings
+|\  
+| * 168ec62 (refactor/docstrings) Add docstrings to all modules
+|/  
+* a9a0bfe Remove trailing comma
+* 00a2e29 Add white-box test results
+*   914d5fa Merge test/white-box branch
+|\  
+| * d4d2433 (test/white-box) Add white-box tests for find_suitable_vehicles and ask_number
+|/  
+* eb2ea10 Clarify vehicle data in white-box test design
+* bcc1821 Add white-box test design
+* 4e2897e Add black-box test results after get_vehicle_choice fix
+* ce5ac04 Add black-box test results before get_vehicle_choice fix
+* 9c2ecb1 Update Module 10 description for empty list
+*   fe5fa13 Merge fix/get-vehicle-choice
+|\  
+| * 87b19f8 (fix/get-vehicle-choice) Return None for an empty list in get_vehicle_choice
+|/  
+* f4ab5c7 Update B04 assumption in black-box test design
+*   14a67bf Merge test/black-box
+|\  
+| * eef8d72 (test/black-box) Add black-box tests for modules 7 to 19
+| * f605bfe Add black-box tests for get_journey_type and get_passenger_count
+| * 4247d75 Add black-box tests for ask_number and ask_yes_no
+| * 472d2ac Add black-box tests for load_vehicles and choose_from_menu
+| * 88da6b9 Add black-box test design for all modules
+* | 516a992 Added $ symbol for rate
+|/  
+* 21703c6 Update module design and modularity review after the refactor
+*   df315e5 Merge branch 'refactor/modularity'
+|\  
+| * dd8a5fd (refactor/modularity) Fix parameter names
+| * d9f14b1 Add refactoring section and post-refactor results to modularity review
+| * 5363b11 Extract ask_number from passenger count, duration and vehicle choice
+| * 4d1133a Extract choose_from_menu from journey type and customer category
+| * 22d9b91 Add modularity review results and issues found
+| * 03af1bd Add modularity review checklist
+|/  
+* 5fb87ef Fix filename formatting in module design
+* a5d9ed7 Split test branch into black-box and white-box in version control plan
+* 54a5d7f Add refactor/<short-description> branch pattern to version control plan
+* 6b1de2c Update module design to match the final code
+*   42e62d2 Merge branch 'refactor/load-vehicles'
+|\  
+| * 48a2882 (refactor/load-vehicles) Simplify load_vehicles
+* | b24cc84 Update version control plan with main-func branch and merge style
+|/  
+*   e41e5f8 Merge branch 'fix/input-validation'
+|\  
+| * b46a825 (fix/input-validation) Fix crash on non-digit characters in passenger count and vehicle choice
+|/  
+*   9e39796 Merge branch 'main-func'
+|\  
+| * 600490b (main-func) Add main flow that runs the whole booking
+|/  
+*   5e5470a Merge branch 'feature/calculate-estimate'
+|\  
+| * eb21205 Add save_summary to write booking summary to a file
+| * 3eedfdf Add booking_summary function
+| * 414498b Add get_booking_details function
+| * 60b6ecb Add get_duration and get_customer_category functions
+| * 59af635  Add fare estimation calculation with discounts and weekend surcharge
+| * 2590ea7 Add get_service_fee and get_discount lookup tables
+|/  
+*   fa1b53c Merge branch 'feature/find-vehicles'
+|\  
+| * 1a01c30 (feature/find-vehicles) Return journey type name from get_journey_type
+* | 8e894bb Merge branch 'feature/find-vehicles'
+|\| 
+| * dd7c79f Add get_vehicle_choice and call it from  main
+| * e9d3428 Add display_vehicles with aligned table output
+| * 2f12b4e Add find_suitable_vehicles and connect to main
+| * 53c9653 Add user requirements input functions
+| * d77efb9 Add load_vehicles function to read vehicle data from CSV
+|/  
+* 5a195b9 Add Module design for the Booking System
+* 8ee6be5 Add Version Control Plan with branch descriptions
+* 66bbfe4 Remove executable permission from vehicles.csv
+* 9afbb81 Add vehicles.csv with the required vehicle records
+* a779031 Agent host session df8d7e15-205d-44e9-9e5b-954345ebaa23 - turn 2
+* 138206a Agent host session df8d7e15-205d-44e9-9e5b-954345ebaa23 - turn 2 start
+* 0bebdd4 Agent host session df8d7e15-205d-44e9-9e5b-954345ebaa23 - turn 1
+* 2a8320a Agent host session df8d7e15-205d-44e9-9e5b-954345ebaa23 - turn 1 start
+* aa543cb Agent host session df8d7e15-205d-44e9-9e5b-954345ebaa23 - baseline checkpoint
+```
+
+### Development history
+
+The repository holds 84 commits, 12 of them merge commits, across 10 branches. The history follows the branch plan.
+
+1. **Setup and design.** The repository was created with `vehicles.csv`, the version control plan and the module design, all committed to `master` before any code was written.
+2. **Features.** `feature/find-vehicles` added loading the vehicles, collecting the requirements, finding and displaying the suitable vehicles, and choosing one. `feature/calculate-estimate` added the fee and discount tables, the estimate, the booking details, the summary and saving it to a file. `main-func` joined everything into one booking flow. Each commit adds one function or one small group of functions.
+3. **Fixes and small cleanups.** `fix/input-validation` fixed a crash when the passenger count or vehicle choice contained non-digit characters. `refactor/load-vehicles` simplified `load_vehicles`. The version control plan and module design were updated on `master` to match the code.
+4. **Modularity review.** `refactor/modularity` added the checklist and the review results, then extracted `choose_from_menu` and `ask_number` in one commit each, and recorded the post-refactoring results. The module design and review were updated on `master` afterwards.
+5. **Black-box testing.** The black-box test design was committed first. `test/black-box` then added the tests in groups of modules. The B41 failure was fixed on `fix/get-vehicle-choice`, and the updated Module 10 description and the before and after results were committed as separate document commits.
+6. **White-box testing.** The white-box design went to `master`, `test/white-box` added the tests, and the results were committed afterwards.
+7. **Final changes.** `refactor/docstrings` added docstrings to all modules without changing behaviour. A last change on `feature/calculate-estimate` added the top dashed line to the booking summary, and the module design and test design were updated to match.
+8. **Report.** The report was written on `master` one section at a time, with a separate commit for each section and for its screenshots.
+
+Code changes were made on branches and documents on `master`, so each stage can be seen on its own in the log.
+
 ## Discussion
