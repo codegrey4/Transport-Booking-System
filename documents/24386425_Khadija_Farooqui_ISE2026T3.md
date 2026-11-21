@@ -975,10 +975,16 @@ The `master` branch always holds a working version of the program. Each feature,
 
 ### Log evidence
 
-The full history of the repository is shown below, with `git --no-pager log --graph --oneline --all --decorate`. Each branch appears as a line that splits from `master` and returns through a merge commit.
+The history of the repository up to the commit before this section was added is shown below, with `git --no-pager log --graph --oneline --all --decorate`. Each branch appears as a line that splits from `master` and returns through a merge commit.
 
 ```
-* 3d36be0 (HEAD -> master) Reorder test execution section in report
+* 04cbf48 (HEAD -> master) Fix wording in module design and README file list
+* 1534f89 Add images folder to README file list
+* 0ee91e8 Add screenshots of the black-box run before the fix
+* 7b4e17f Fix wording about the empty vehicle list in report
+* 389e606 Add discussion section to report
+* 61c27b0 Add version control section to report
+* 3d36be0 Reorder test execution section in report
 * 2936586 Add test implementation and execution in report with screenshots
 * 86c3a6f Add screenshots for black-box and white-box test runs
 * cab1b9e Add white-box test design to report
@@ -1089,7 +1095,7 @@ The full history of the repository is shown below, with `git --no-pager log --gr
 
 ### Development history
 
-The repository holds 84 commits, 12 of them merge commits, across 10 branches. The history follows the branch plan.
+At the time of the log above, the repository held 90 commits, 12 of them merge commits, across 10 branches. The history follows the branch plan.
 
 1. **Setup and design.** The repository was created with `vehicles.csv`, the version control plan and the module design, all committed to `master` before any code was written.
 2. **Features.** `feature/find-vehicles` added loading the vehicles, collecting the requirements, finding and displaying the suitable vehicles, and choosing one. `feature/calculate-estimate` added the fee and discount tables, the estimate, the booking details, the summary and saving it to a file. `main-func` joined everything into one booking flow. Each commit adds one function or one small group of functions.
@@ -1106,7 +1112,7 @@ Code changes were made on branches and documents on `master`, so each stage can 
 
 ### Achievements
 
-The DesertRide booking system works from start to finish. It loads the vehicles from `vehicles.csv`, filters them by journey type, passenger count and requirements, calculates the fare with the service fee, customer discount and weekend surcharge, and saves the booking summary to a file. The final program has 19 modules, each with one clear job. The test suite has 77 black-box tests (B01–B77) covering every module with equivalence partitioning, and 9 white-box tests (W01–W09) covering the loop, `if` and `try/except` structures of two modules. After the one fix described below, all of them pass. The Git history shows the whole process: 84 commits, 10 branches and 12 merges, with code on branches and documents on `master`.
+The DesertRide booking system works from start to finish. It loads the vehicles from `vehicles.csv`, filters them by journey type, passenger count and requirements, calculates the fare with the service fee, customer discount and weekend surcharge, and saves the booking summary to a file. The final program has 19 modules, each with one clear job. The test suite has 77 black-box tests (B01–B77) covering every module with equivalence partitioning, and 9 white-box tests (W01–W09) covering the loop, `if` and `try/except` structures of two modules. After the one fix described below, all of them pass. The Git history shows the whole process: over 90 commits, 10 branches and 12 merges, with code on branches and documents on `master`.
 
 ### Challenges
 
