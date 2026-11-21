@@ -63,5 +63,6 @@ Farooqui_Khadija24386425_ISErepo/        the complete Git repository
     black_box_results_after.txt          black-box test run after the fix
     white_box_results.txt                white-box test run
     sample_run.txt                       sample program output
+    images/                                screenshots used in the report
     24386425_Khadija_Farooqui_ISE2026T3.md    report source
-    24386425_Khadija_Farooqui_ISE2026T3.pdf   final report (the same as the Turnitin submission)
+    24386425_Khadija_Farooqui_ISE2026T3.pdf   final report
