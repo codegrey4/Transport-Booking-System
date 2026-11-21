@@ -841,6 +841,91 @@ Test settings used in every test: `prompt = "Enter: "`, `low = 5`, `high = 15`, 
 
 ## Test implementation and execution
 
+### Running the tests
+
+The tests are written in Python with the `unittest` module and run from the `code` folder. Each test ID in the designs is checked by assertions labelled with that ID, so a failure names the test.
+
+```
+cd code
+python3 -m unittest -v black_box_tests
+python3 -m unittest -v white_box_tests
+```
+
+The black-box tests call each module directly. Keyboard input is simulated with `io.StringIO` and console output is captured, so no typing is needed. The tests remove `booking_summary.txt` and any temporary files they create.
+
+![Black-box test run](images/black_box_run.png)
+
+*Figure 2: Black-box test run after the fix. All 19 test methods (B01 to B77) pass.*
+
+![White-box test run](images/white_box_run.png)
+
+*Figure 3: White-box test run. Both test methods (W01 to W09) pass.*
+
+### Test designs, implemented tests and outcomes
+
+Each test method in the test files covers the tests for one module. The first run was made before the fix described below. The final run is the one shown in Figures 2 and 3. The saved output of each run is in the `documents` folder.
+
+#### Black-box tests (`black_box_tests.py`)
+
+| Module | Test IDs | Test method | First run | Final run |
+|---|---|---|---|---|
+| `load_vehicles` | B01–B03 | `testLoadVehicles` | Pass | Pass |
+| `choose_from_menu` | B04–B06 | `testChooseFromMenu` | Pass | Pass |
+| `ask_number` | B07–B10 | `testAskNumber` | Pass | Pass |
+| `ask_yes_no` | B11–B14 | `testAskYesNo` | Pass | Pass |
+| `get_journey_type` | B15–B19 | `testGetJourneyType` | Pass | Pass |
+| `get_passenger_count` | B20–B27 | `testGetPassengerCount` | Pass | Pass |
+| `get_requirements` | B28–B30 | `testGetRequirements` | Pass | Pass |
+| `find_suitable_vehicles` | B31–B35 | `testFindSuitableVehicles` | Pass | Pass |
+| `display_vehicles` | B36–B37 | `testDisplayVehicles` | Pass | Pass |
+| `get_vehicle_choice` | B38–B41 | `testGetVehicleChoice` | **Fail** (B41: error) | Pass |
+| `get_duration` | B42–B49 | `testGetDuration` | Pass | Pass |
+| `get_customer_category` | B50–B54 | `testGetCustomerCategory` | Pass | Pass |
+| `get_service_fee` | B55–B59 | `testGetServiceFee` | Pass | Pass |
+| `get_discount` | B60–B64 | `testGetDiscount` | Pass | Pass |
+| `get_booking_details` | B65–B66 | `testGetBookingDetails` | Pass | Pass |
+| `calculate_estimate` | B67–B70 | `testCalculateEstimate` | Pass | Pass |
+| `booking_summary` | B71–B72 | `testBookingSummary` | Pass | Pass |
+| `save_summary` | B73–B75 | `testSaveSummary` | Pass | Pass |
+| `main` | B76–B77 | `testMain` | Pass | Pass |
+
+#### White-box tests (`white_box_tests.py`)
+
+| Module | Test IDs | Test method | Final run |
+|---|---|---|---|
+| `find_suitable_vehicles` | W01–W06 | `testFindSuitableVehicles` | Pass |
+| `ask_number` | W07–W09 | `testAskNumber` | Pass |
+
+In every test the actual outcome matched the expected result in the test design, except B41 in the first run.
+
+### Failure found and fix
+
+| Item | Description |
+|---|---|
+| Failing test | B41: `get_vehicle_choice` called with an empty list and keyboard input `"1"`. |
+| Problem | The module still asked for a number even though there was no vehicle to choose. With an empty list the valid range is empty, so no entry could be accepted. In the test the input ran out and raised `EOFError`. In the program the user would have been asked again and again with no way to continue. |
+| Action | I added a check at the start of `get_vehicle_choice`. If the list is empty, it returns `None` without asking for a number. `main` already stops when no vehicle is suitable, so the normal run is not affected. |
+| Result | B41 passes, and all 19 black-box test methods and both white-box test methods pass. |
+
+The first run stopped with this error:
+
+![Black-box test run before the fix, part 1](images/black_box_run_before1.png)
+![Black-box test run before the fix, part 2](images/black_box_run_before2.png)
+
+*Figure 4: First black-box run, before the fix. `testGetVehicleChoice` stops with an `EOFError` at B41.*
+
+The description of `get_vehicle_choice` was updated after the fix:
+
+| Item | Description |
+|---|---|
+| Module name | `get_vehicle_choice(suitable_vehicles)` |
+| Purpose | Asks the user to choose one suitable vehicle by its number. |
+| Imports / inputs | suitable_vehicles (list). Keyboard input (the chosen number), through `ask_number`. |
+| Exports / outputs | The chosen vehicle record, or None if the list is empty. |
+| Behavior | If the list is empty, returns None without asking. Otherwise calls `ask_number` with the range 1 to the length of the list and returns the vehicle at that number. |
+| Dependencies | `ask_number`. The list from `find_suitable_vehicles`. |
+| Exceptions / error handling | An empty list returns None, so the program never waits for a number that cannot be valid. Text that is not a whole number (ValueError), or a number out of range, prints "Enter a valid number" and asks again, handled by `ask_number`. The program does not crash. |
+
 ## Traceability matrix
 
 | | | Design of Test Cases | | | | | Implementation and execution | | |
