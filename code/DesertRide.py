@@ -169,7 +169,7 @@ def get_service_fee(journey_type):
 def get_discount(customer_category):
     '''Return the discount percentage for a customer category.'''
     discounts = {'Student': 20.5, 'Community Organisation': 10.5,
-                 'Curtin Staff': 5.0, 'Visitor or Commercial': 0.0}
+                 'Curtin Staff': 6.0, 'Visitor or Commercial': 0.0}
     return discounts.get(customer_category)
 
 
