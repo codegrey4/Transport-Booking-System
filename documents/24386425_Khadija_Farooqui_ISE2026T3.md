@@ -1,17 +1,5 @@
 # DesertRide Transport Booking System
 
-**Unit:** ISAD1000, Introduction to Software Engineering, Trimester 3 2026 
-
-**Assessment:** Introduction to Software Engineering Assignment
-
-**Student name:** Khadija Farooqui
-
-**Student ID:** 24386425
-
-**Report filename:** 24386425_Khadija_Farooqui_ISE2026T3
-
-<div style="page-break-after: always;"></div>
-
 ## Introduction
 
 This report documents my work on the DesertRide Transport Booking System, a Python 3 console program that finds the vehicles suited to a journey, calculates a hire estimate and saves a booking summary. It reads the vehicle data from `vehicles.csv` and uses only the Python standard library.
