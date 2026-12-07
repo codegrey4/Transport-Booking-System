@@ -2,8 +2,8 @@
 
 ## Repository
 
-- **Repository name:** Farooqui_Khadija24386425_ISErepo
-- **Default branch:** master
+- **Repository name:** Transport-Booking-System
+- **Default branch:** main
 - **Directories:**
     - `code/` – production code, test code and `vehicles.csv`
     - `documents/` – version control plan, design documents and the report
