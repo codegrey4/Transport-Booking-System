@@ -38,3 +38,12 @@ python3 DesertRide.py
 python3 -m unittest -v black_box_tests
 python3 -m unittest -v white_box_tests
 ```
+
+### Exploring the history
+
+```bash
+git log --oneline --graph --all   # commit history with branches and merges
+git branch -a                     # list all branches
+```
+
+Branches were merged with `git merge --no-ff`, so every feature, fix, refactor and test branch shows up as a merge commit in the history.
